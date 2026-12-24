@@ -3,106 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tanvir Gaming | Live Stream</title>
+    <title>Tanvir Gaming | Live</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
-        body { background: #0a0b0e; color: #d1d5db; line-height: 1.6; }
-        header { background: #161b22; padding: 18px 5%; border-bottom: 2px solid #00f0ff; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-        .brand { font-size: 22px; font-weight: 800; color: #00f0ff; letter-spacing: 1px; }
-        nav a { color: #f3f4f6; text-decoration: none; margin-left: 18px; font-weight: 500; }
-        nav a:hover { color: #00f0ff; }
-        .banner { text-align: center; padding: 70px 20px; background: linear-gradient(180deg, #161b22 0%, #0a0b0e 100%); }
-        .banner h1 { font-size: 38px; color: #fff; margin-bottom: 12px; }
+        body { margin: 0; background: #0a0b0e; color: #d1d5db; font-family: system-ui, sans-serif; }
+        header { background: #161b22; padding: 15px 5%; border-bottom: 2px solid #00f0ff; display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-size: 20px; font-weight: bold; color: #00f0ff; }
+        nav a { color: #fff; text-decoration: none; margin-left: 15px; }
+        .banner { text-align: center; padding: 60px 20px; background: #12161f; }
+        .banner h1 { font-size: 36px; color: #fff; margin: 0 0 10px; }
         .banner span { color: #00f0ff; }
-        .banner p { max-width: 650px; margin: 0 auto 25px; font-size: 17px; }
-        .action-btn { display: inline-block; background: #00f0ff; color: #0a0b0e; padding: 12px 26px; font-weight: 700; text-decoration: none; border-radius: 6px; margin: 5px; }
-        .yt-btn { background: #e11d48; color: #fff; }
-        .wrap { max-width: 1050px; margin: 45px auto; padding: 0 20px; }
-        h2 { font-size: 26px; color: #00f0ff; border-left: 4px solid #00f0ff; padding-left: 12px; margin-bottom: 25px; }
-        .player-card { background: #161b22; padding: 20px; border-radius: 10px; border: 1px solid #30363d; text-align: center; }
-        .status-tag { display: inline-block; background: #e11d48; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
-        .frame-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; }
-        .frame-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .box { background: #161b22; padding: 22px; border-radius: 8px; border-top: 3px solid #00f0ff; }
-        .box h3 { color: #fff; margin-bottom: 8px; }
-        footer { text-align: center; padding: 25px; background: #161b22; margin-top: 50px; border-top: 1px solid #30363d; font-size: 14px; }
+        .btn { display: inline-block; background: #00f0ff; color: #000; padding: 10px 24px; font-weight: bold; text-decoration: none; border-radius: 5px; margin: 10px 5px 0; }
+        .yt { background: #e11d48; color: #fff; }
+        .wrap { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h2 { color: #00f0ff; border-left: 4px solid #00f0ff; padding-left: 10px; }
+        .player { background: #161b22; padding: 15px; border-radius: 8px; text-align: center; }
+        .frame { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 6px; }
+        .frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { background: #161b22; padding: 20px; border-radius: 8px; border-top: 3px solid #00f0ff; }
+        .card h3 { color: #fff; margin-top: 0; }
+        footer { text-align: center; padding: 20px; background: #161b22; margin-top: 40px; font-size: 14px; }
     </style>
 </head>
 <body>
-
     <header>
         <div class="brand">TANVIR GAMING</div>
-        <nav>
-            <a href="#live">Live</a>
-            <a href="#story">History</a>
-            <a href="#titles">Games</a>
-        </nav>
+        <nav><a href="#live">Live</a><a href="#story">History</a><a href="#games">Games</a></nav>
     </header>
-
     <section class="banner">
         <h1>Gaming Since the <span>'90s</span></h1>
-        <p>Three decades of gaming—from classic cartridge consoles to modern PC & mobile live streams.</p>
-        <a href="#live" class="action-btn">Watch Live</a>
-        <a href="https://youtube.com" target="_blank" class="action-btn yt-btn">YouTube Channel</a>
+        <p>From 8-bit consoles to modern live streams.</p>
+        <a href="#live" class="btn">Watch Live</a>
+        <a href="https://youtube.com" target="_blank" class="btn yt">YouTube</a>
     </section>
-
     <div class="wrap">
         <section id="live">
-            <h2>Live Stream Arena</h2>
-            <div class="player-card">
-                <div class="status-tag">● LIVE STREAM</div>
-                <p style="margin-bottom: 15px;">Catch my live gameplay right here whenever I am streaming on YouTube.</p>
-                <div class="frame-box">
-                    <iframe src="https://youtube.com" 
-                            title="Tanvir Live Stream" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                    </iframe>
+            <h2>Live & Latest Gameplay</h2>
+            <div class="player">
+                <div class="frame">
+                    <iframe src="https://youtube-nocookie.com" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
-
-        <section id="story" style="margin-top: 55px;">
+        <section id="story" style="margin-top: 40px;">
             <h2>Gaming Timeline</h2>
-            <div class="cards">
-                <div class="box">
-                    <h3>🕹️ 1990 – 2000</h3>
-                    <p>Started with 8-bit cartridge consoles, Contra, Super Mario, and arcade classics.</p>
-                </div>
-                <div class="box">
-                    <h3>💻 2000 – 2015</h3>
-                    <p>Moved to PC classics like GTA Vice City, Project IGI, Need for Speed, and Counter-Strike.</p>
-                </div>
-                <div class="box">
-                    <h3>🎥 Present Era</h3>
-                    <p>Playing modern and retro titles in free time and sharing live streams with fellow gamers.</p>
-                </div>
+            <div class="grid">
+                <div class="card"><h3>🕹️ 1990 – 2000</h3><p>Cartridge consoles, Contra, Super Mario, and arcade classics.</p></div>
+                <div class="card"><h3>💻 2000 – 2015</h3><p>GTA Vice City, Project IGI, Need for Speed, and Counter-Strike.</p></div>
+                <div class="card"><h3>🎥 Present Era</h3><p>Modern and retro live streams in free time.</p></div>
             </div>
         </section>
-
-        <section id="titles" style="margin-top: 55px;">
-            <h2>Featured Games</h2>
-            <div class="cards">
-                <div class="box">
-                    <h3>🎯 Shooters</h3>
-                    <p>PUBG, Call of Duty, Valorant, and tactical action games.</p>
-                </div>
-                <div class="box">
-                    <h3>🌍 Open World & Casual</h3>
-                    <p>GTA V, 8 Ball Pool, Red Dead Redemption 2, and story adventures.</p>
-                </div>
-                <div class="box">
-                    <h3>👾 Retro Classics</h3>
-                    <p>Occasional nostalgic streams featuring iconic '90s games.</p>
-                </div>
+        <section id="games" style="margin-top: 40px;">
+            <h2>Games I Play</h2>
+            <div class="grid">
+                <div class="card"><h3>🎯 Shooters</h3><p>PUBG, Call of Duty, and Valorant.</p></div>
+                <div class="card"><h3>🌍 Open World & Casual</h3><p>GTA V, 8 Ball Pool, and Red Dead Redemption 2.</p></div>
+                <div class="card"><h3>👾 Retro Classics</h3><p>Nostalgic '90s titles.</p></div>
             </div>
         </section>
     </div>
-
-    <footer>
-        <p>© 2026 Tanvir Gaming (@tanvir1113)</p>
-    </footer>
-
+    <footer>© 2026 Tanvir Gaming (@tanvir1113)</footer>
 </body>
 </html>
