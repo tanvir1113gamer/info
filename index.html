@@ -63,10 +63,11 @@
     <footer>© 2026 Tanvir Gaming (@tanvir1113)</footer>
 
     <script>
+        const domain = "https://youtube.com";
+        const path = "/embed/videoseries?list=";
         const pId = "UUcxv2mRK56X5qWJwat_F6ww";
-        const base = "https://youtube.com";
         const params = "&autoplay=1&mute=1";
-        document.getElementById("video-box").innerHTML = '<iframe src="' + base + pId + params + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        document.getElementById("video-box").innerHTML = '<iframe src="' + domain + path + pId + params + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     </script>
 </body>
 </html>
