@@ -34,15 +34,13 @@
         <h1>Gaming Since the <span>'90s</span></h1>
         <p>From 8-bit consoles to modern live streams.</p>
         <a href="#live" class="btn">Watch Live</a>
-        <a href="https://youtube.com" target="_blank" class="btn yt">YouTube</a>
+        <a href="https://youtube.com" target="_blank" class="btn yt">YouTube Channel</a>
     </section>
     <div class="wrap">
         <section id="live">
-            <h2>Live Stream</h2>
+            <h2>Live & Latest Gameplay</h2>
             <div class="player">
-                <div class="frame">
-                    <iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCcxv2mRK56X5qWJwat_F6ww" title="Tanvir Gaming live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
+                <div class="frame" id="video-box"></div>
             </div>
         </section>
         <section id="story" style="margin-top: 40px;">
@@ -63,5 +61,12 @@
         </section>
     </div>
     <footer>© 2026 Tanvir Gaming (@tanvir1113)</footer>
+
+    <script>
+        const pId = "UUcxv2mRK56X5qWJwat_F6ww";
+        const base = "https://youtube.com";
+        const params = "&autoplay=1&mute=1";
+        document.getElementById("video-box").innerHTML = '<iframe src="' + base + pId + params + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    </script>
 </body>
 </html>
