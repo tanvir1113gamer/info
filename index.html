@@ -3,209 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>tanvir1113 — Tanvir Gaming</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <title>tanvir1113 | Gaming with Tanvir</title>
   <style>
     :root {
-      --bg: #070a10;
-      --panel: #0e1420;
-      --panel-2: #131c2c;
-      --text: #eef3fb;
-      --muted: #98a6bd;
-      --neon: #22f2c8;
-      --neon-2: #ff3b7f;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg-dark: #07090f;
+      --bg-card: #101420;
+      --bg-card-hover: #171d2e;
+      --accent: #00f0ff;
+      --accent-alt: #ff2a6d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      background:
-        radial-gradient(circle at 18% 10%, rgba(34, 242, 200, 0.14), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(255, 59, 127, 0.14), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Hind Siliguri", "Space Grotesk", sans-serif;
-      line-height: 1.65;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 10, 16, 0.82);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 15, 0.9);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 12px 0; flex-wrap: wrap;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand-name { font-family: "Caveat", cursive; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--neon); }
-    .brand-sub { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-
-    .links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-    .links a:hover { color: var(--neon); }
-
-    .hero { padding: 64px 0 40px; }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      border: 1px solid rgba(34, 242, 200, 0.35); color: var(--neon);
-      font-size: 0.85rem; margin-bottom: 14px;
-    }
-    .script-title { font-family: "Caveat", cursive; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; }
-    .hero p { max-width: 680px; color: var(--muted); margin-top: 12px; font-size: 1.08rem; }
-
-    .cta-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-    .btn {
-      padding: 11px 18px; border-radius: 10px; font-weight: 700; text-decoration: none;
-      border: 1px solid var(--border); color: var(--text); background: var(--panel);
-    }
-    .btn.primary { background: var(--neon); color: #051110; border-color: transparent; }
-
-    section { padding: 38px 0; }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
-    .section-head h2 { font-family: "Caveat", cursive; font-size: 2.3rem; color: var(--text); }
-    .section-head span { color: var(--muted); font-size: 0.9rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .tag {
-      display: inline-block; margin-top: 12px; font-size: 0.78rem;
-      padding: 3px 9px; border-radius: 6px; background: rgba(255, 59, 127, 0.16); color: #ff8ab2;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .devlog-item { border-left: 3px solid var(--neon); padding-left: 14px; margin-bottom: 16px; }
-    .devlog-date { font-size: 0.82rem; color: var(--neon); font-weight: 700; }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #000;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .hero-title-group h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-title-group p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
 
     .stream-box {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .embed-wrap {
-      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden;
-      background: #05070b; margin-top: 12px;
-    }
-    .embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+    .box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-alt);
+      box-shadow: 0 0 8px var(--accent-alt);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .playlist-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .playlist-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 360px;
+    }
+
+    .playlist-item {
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .playlist-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .playlist-item h4 {
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .playlist-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 240, 255, 0.4);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: rgba(0, 240, 255, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
     footer {
-      margin-top: 48px; padding: 26px 0; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.9rem; text-align: center;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top">
-        <svg width="38" height="42" viewBox="0 0 64 72" fill="none" aria-label="TG Shield Logo">
-          <path d="M32 3L58 13V34C58 50.5 46.8 62.6 32 69C17.2 62.6 6 50.5 6 34V13L32 3Z" fill="#0e1726" stroke="#22f2c8" stroke-width="3"/>
-          <text x="32" y="43" text-anchor="middle" fill="#eef3fb" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">TG</text>
-        </svg>
-        <div>
-          <div class="brand-name">Tanvir Gaming</div>
-          <div class="brand-sub">@tanvir1113</div>
-        </div>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="TG Logo" />
+        <div class="brand-name">tanvir<span>1113</span></div>
       </a>
-      <nav class="links">
+      <nav class="nav-links">
+        <a href="#live">Live Stream</a>
         <a href="#games">Game Library</a>
-        <a href="#devlog">Dev Log</a>
-        <a href="#live">Livestream</a>
+        <a href="#devlog">Devlog & Projects</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <span class="badge">Dhaka Neon Survival • Indie & Live</span>
-      <h1 class="script-title">Late Night Dhaka, Neon Lights & Live Gaming</h1>
-      <p>
-        Official hub for the <strong>tanvir1113</strong> channel—featuring mobile & PC game libraries,
-        YouTube livestreams, and development updates for the Dhaka 3D Zombie Survival project.
-      </p>
-      <div class="cta-row">
-        <a class="btn primary" href="#live">Watch Live Stream</a>
-        <a class="btn" href="#devlog">3D Dev Log</a>
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" id="live">
+      <div class="hero-top">
+        <img src="logo.png" alt="Tanvir Gaming Logo" class="hero-logo" />
+        <div class="hero-title-group">
+          <h1>Gaming with Tanvir</h1>
+          <p>Official hub for live gameplay, survival games, and indie dev projects — plays on Linux, mobile, and whatever hardware is available.</p>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Embedded YouTube Live Window -->
+        <div class="stream-box">
+          <div class="box-header">
+            <span>YouTube Live & Uploads (@tanvir1113)</span>
+            <span class="live-badge"><span class="live-dot"></span> Stream Ready</span>
+          </div>
+          <div class="video-wrapper">
+            <!-- Replace CHANNEL_ID below with your actual YouTube UC... Channel ID for automatic live embedding -->
+            <iframe
+              src="https://www.youtube.com/embed/live_stream?channel=CHANNEL_ID"
+              title="tanvir1113 Live Stream"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Playlist / Quick Highlights -->
+        <div class="playlist-box">
+          <div class="box-header">
+            <span>Active Playlists & Series</span>
+            <a href="https://www.youtube.com/@tanvir1113" target="_blank" style="color: var(--accent); font-size: 0.8rem;">YouTube ↗</a>
+          </div>
+          <div class="playlist-list">
+            <a href="https://www.youtube.com/@tanvir1113/streams" target="_blank" class="playlist-item">
+              <h4>eFootball 2026 Quick Matches</h4>
+              <span>Mobile live sessions with Bengali commentary</span>
+            </a>
+            <a href="https://www.youtube.com/@tanvir1113/streams" target="_blank" class="playlist-item">
+              <h4>Once Human (Manibus Scenario)</h4>
+              <span>Base building, Deviations & territory runs</span>
+            </a>
+            <a href="https://www.youtube.com/@tanvir1113/videos" target="_blank" class="playlist-item">
+              <h4>RetroArch Classic Arcade</h4>
+              <span>90s Capcom & Sega sessions on Linux Mint</span>
+            </a>
+            <a href="https://www.youtube.com/@tanvir1113/videos" target="_blank" class="playlist-item">
+              <h4>Indie Devlog Updates</h4>
+              <span>Unity prototypes & survival game concepts</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Game Library / Played History -->
     <section id="games">
-      <div class="section-head">
-        <h2>Game Library</h2>
-        <span>Playable builds coming soon</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Dhaka 3D Zombie Survival</h3>
-          <p>Survival concept set in the dark, neon-lit corridors from Dhanmondi 27 to Science Lab.</p>
-          <span class="tag">In Development</span>
-        </article>
-        <article class="card">
-          <h3>Once Human & Co-op Notes</h3>
-          <p>Base building, Deviant setups, and live session highlights.</p>
-          <span class="tag">Stream Log</span>
-        </article>
-        <article class="card">
-          <h3>Classic Arcade & Mobile</h3>
-          <p>Retro arcade runs and quick match session archives.</p>
-          <span class="tag">Archive</span>
-        </article>
+      <h2 class="section-title">Game Library & History</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Survival / MMO</span>
+          <h3>Once Human</h3>
+          <p>Playing on Android & GeForce NOW (Manibus novice scenario). Progress tracked on NetEase with custom touch-mapping.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Sports</span>
+          <h3>eFootball 2026</h3>
+          <p>Regular Quick Matches streamed live with Bengali voice commentary.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Battle Royale</span>
+          <h3>PUBG Mobile</h3>
+          <p>Long-time player since 2019, rebuilding on a fresh account.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Action RPG</span>
+          <h3>Genshin Impact</h3>
+          <p>Mobile exploration and combat with native controller support.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Retro Arcade</span>
+          <h3>Cadillacs & Dinosaurs</h3>
+          <p>Classic 90s Capcom beat 'em up emulated via RetroArch on Linux Mint.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Retro Arcade</span>
+          <h3>Captain Commando & SF II</h3>
+          <p>Classic Capcom and Sega arcade titles configured and played on Linux.</p>
+        </div>
       </div>
     </section>
 
+    <!-- Devlog & Projects -->
     <section id="devlog">
-      <div class="section-head">
-        <h2>3D Zombie Survival Dev Log</h2>
-        <span>Phase 01</span>
-      </div>
-      <div class="card">
-        <div class="devlog-item">
-          <div class="devlog-date">UPDATE • LAYOUT & HUD</div>
-          <h3>Street Lighting & Minimal HUD</h3>
-          <p>Working on neon reflections on wet asphalt, flashlight range, and comment-friendly screen layout.</p>
+      <h2 class="section-title">Devlog & Indie Projects</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Game Concept</span>
+          <h3>Human AI (হিউম্যান এআই)</h3>
+          <p>Open-world survival concept featuring supportive AI companions, separate Deviant combat mechanics, and player trading.</p>
         </div>
-        <div class="devlog-item">
-          <div class="devlog-date">NEXT • WEB BUILD</div>
-          <h3>Single-File Player Slot</h3>
-          <p>Prepared a dedicated section below to embed the lightweight web game build.</p>
+        <div class="card">
+          <span class="tag">Unity Prototype</span>
+          <h3>Dhaka 3D Zombie Survival</h3>
+          <p>3D survival game set between Dhanmondi 27 and Science Lab, built with Unity and AI-assisted dev tools.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="live">
-      <div class="section-head">
-        <h2>YouTube Livestream</h2>
-        <span>Channel ID: UCcxv2mRK36X5qWJwaT_F6vw</span>
-      </div>
-      <div class="stream-box">
-        <p style="color: var(--muted);">
-          When offline, you can catch recent uploads or visit the channel directly:
-          <a href="https://www.youtube.com/channel/UCcxv2mRK36X5qWJwaT_F6vw" target="_blank" rel="noopener" style="color: var(--neon);">Open Channel</a>
-        </p>
-        <div class="embed-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/live_stream?channel=UCxv2mRK36X5qWJwaT_F6vw"
-            title="Tanvir Gaming YouTube Stream"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+        <div class="card">
+          <span class="tag">Future Project</span>
+          <h3>1971 Liberation War</h3>
+          <p>Historical game concept grounded in Bangladesh's 1971 Liberation War archives using Unity.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">tanvir1113 • GitHub + Render Ready `index.html`</div>
+    <div class="container">
+      <p>© 2026 <a href="https://www.youtube.com/@tanvir1113" target="_blank">tanvir1113</a> — Tanvir Gaming. Hosted on GitHub Pages.</p>
+    </div>
   </footer>
+
 </body>
 </html>
