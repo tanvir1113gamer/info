@@ -3,1072 +3,413 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanvir Gaming | Official Gaming Hub</title>
+  <title>Tanvir Gaming Hub</title>
   <style>
     :root {
-      --bg-dark: #090b10;
-      --bg-panel: #111520;
-      --bg-card: #161b2a;
-      --border: #252d42;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #00e5ff;
-      --accent-2: #ff3d71;
-      --accent-glow: rgba(0, 229, 255, 0.25);
+      --bg-dark: #090d10;
+      --card-bg: #11161c;
+      --neon-red: #ff2a44;
+      --neon-green: #00ff9d;
+      --text-light: #e6edf3;
+      --text-muted: #8b949e;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, #131c31 0%, var(--bg-dark) 50%);
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
+    /* Navbar */
     header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: rgba(9, 13, 16, 0.95);
+      border-bottom: 1px solid rgba(255, 42, 68, 0.3);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 11, 16, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      box-shadow: 0 0 18px var(--accent-glow);
+      color: var(--neon-red);
+      border: 2px solid var(--neon-red);
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(255, 42, 68, 0.5);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.35rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #00b8d4);
-      color: #041016;
-      box-shadow: 0 0 22px var(--accent-glow);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-danger {
-      background: var(--accent-2);
-      color: #fff;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .hero {
-      padding: 5.5rem 0 4rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-brand {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      box-shadow: 0 0 28px var(--accent-glow);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.1);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--accent), #7c4dff, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.08rem;
-      max-width: 58ch;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .hero-panel {
-      background: linear-gradient(160deg, var(--bg-card), var(--bg-panel));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .stat-box {
-      background: rgba(9, 11, 16, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    section {
-      padding: 4rem 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 {
-      font-size: 1.9rem;
-      letter-spacing: -0.01em;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 60ch;
-    }
-
-    .game-card-link {
-      display: block;
-      border-radius: 20px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .game-card-link:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 32px rgba(0, 229, 255, 0.18);
-    }
-
-    .featured-card {
-      background: linear-gradient(135deg, rgba(22, 27, 42, 0.95), rgba(14, 24, 38, 0.95));
-      border: 1px solid rgba(0, 229, 255, 0.25);
-      border-radius: 20px;
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 1rem 0 1.5rem;
-    }
-
-    .tag {
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .player-shell {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    }
-
-    .player-frame-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #05070b;
-    }
-
-    .player-frame-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .player-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #101624, #090c14);
-      overflow: hidden;
-    }
-
-    .player-poster img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.72;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .player-poster:hover img {
-      transform: scale(1.03);
-      opacity: 0.88;
-    }
-
-    .player-poster-overlay {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .play-button {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: rgba(9, 11, 16, 0.82);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 28px var(--accent-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .player-poster:hover .play-button {
-      transform: scale(1.08);
-      background: rgba(0, 229, 255, 0.2);
-    }
-
-    .play-triangle {
-      width: 0;
-      height: 0;
-      margin-left: 6px;
-      border-top: 14px solid transparent;
-      border-bottom: 14px solid transparent;
-      border-left: 24px solid #f1f5f9;
-    }
-
-    .player-poster-label {
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(9, 11, 16, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-main);
+    nav a {
+      color: var(--neon-green);
+      text-decoration: none;
+      margin: 0 12px;
       font-size: 0.9rem;
       font-weight: 600;
     }
 
-    .player-meta {
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
+    nav a.active {
+      color: var(--neon-red);
     }
 
-    .player-info {
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle at center, rgba(255, 42, 68, 0.12), rgba(0, 255, 157, 0.05) 45%, var(--bg-dark) 80%);
+      border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+    }
+
+    /* Live Status Badge ABOVE TG Logo */
+    .status-container {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .player-title-row {
-      display: flex;
+    .live-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .live-badge.online {
+      background: rgba(255, 42, 68, 0.2);
+      border: 2px solid var(--neon-red);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(255, 42, 68, 0.65);
+    }
+
+    .live-badge.offline {
+      background: rgba(139, 148, 158, 0.18);
+      border: 2px solid #8b949e;
+      color: #d0d7de;
+      box-shadow: 0 0 12px rgba(139, 148, 158, 0.3);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .online .dot {
+      background-color: var(--neon-red);
+      box-shadow: 0 0 10px var(--neon-red);
+      animation: pulse 1.2s infinite;
+    }
+
+    .offline .dot {
+      background-color: #8b949e;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .stream-time {
+      font-size: 0.88rem;
+      color: var(--neon-green);
+      font-weight: 600;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-btn:hover {
+      color: #fff;
+      border-color: var(--neon-green);
+    }
+
+    /* Central TG Logo */
+    .tg-logo {
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: var(--neon-red);
+      text-shadow: 0 0 25px rgba(255, 42, 68, 0.8), 0 0 50px rgba(255, 42, 68, 0.4);
+      line-height: 1;
+      margin: 10px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hero-buttons {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-red, .btn-green {
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid;
+      background: transparent;
+      color: #fff;
+      transition: 0.25s;
+    }
+
+    .btn-red {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 12px rgba(255, 42, 68, 0.35);
+    }
+
+    .btn-red:hover {
+      background: var(--neon-red);
+    }
+
+    .btn-green {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.35);
+    }
+
+    .btn-green:hover {
+      background: var(--neon-green);
+      color: #000;
+    }
+
+    /* Main Content Grid */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 255, 157, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
-    .player-title {
-      font-size: 1.15rem;
+    .filter-btn {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-green);
+      background: transparent;
+      color: var(--neon-green);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--neon-green);
+      color: #000;
       font-weight: 700;
-      color: var(--text-main);
     }
 
-    .player-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
     }
 
-    .badge-online,
-    .badge-offline,
-    .badge-vod,
-    .badge-replay {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .badge-online {
-      background: #16a34a;
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(22, 163, 74, 0.45);
-    }
-
-    .badge-offline {
-      background: #475569;
-      color: #f1f5f9;
-    }
-
-    .badge-replay {
-      background: rgba(124, 77, 255, 0.92);
-      color: #fff;
-    }
-
-    .badge-vod {
-      background: rgba(0, 229, 255, 0.92);
-      color: #041016;
-    }
-
-    .status-banner {
-      display: none;
-      margin-bottom: 1.5rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 12px;
-      background: rgba(255, 61, 113, 0.12);
-      border: 1px solid rgba(255, 61, 113, 0.35);
-      color: #ffd0dc;
-      font-size: 0.92rem;
-    }
-
-    .empty-state {
-      padding: 2rem;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      color: var(--text-muted);
+    .game-card {
+      background: #171d24;
+      border: 1px solid rgba(255, 42, 68, 0.3);
+      border-radius: 8px;
+      padding: 14px;
       text-align: center;
     }
 
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+    .played-item {
+      background: #171d24;
+      border-left: 3px solid var(--neon-green);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
 
-    .video-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .progress-bar {
+      height: 6px;
+      background: #2b323b;
+      border-radius: 4px;
+      margin-top: 6px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .video-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0, 229, 255, 0.45);
-    }
-
-    .video-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 22px var(--accent-glow);
-    }
-
-    .thumb {
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #1b2438, #0f1420);
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .thumb img {
-      width: 100%;
+    .progress-fill {
       height: 100%;
-      object-fit: cover;
-      display: block;
+      background: var(--neon-green);
     }
 
-    .thumb .badge-online,
-    .thumb .badge-offline,
-    .thumb .badge-vod,
-    .thumb .badge-replay {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-    }
-
-    .video-body {
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      flex: 1;
-    }
-
-    .video-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .video-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: auto;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 0;
-      margin-top: 3rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    @media (max-width: 860px) {
-      .hero,
-      .featured-card {
+    @media (max-width: 768px) {
+      .container {
         grid-template-columns: 1fr;
       }
-
-      .nav-links {
+      nav {
         display: none;
       }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="nav">
-      <a href="#home" class="brand">
-        <img src="assets/tg-neon-logo.png" alt="Tanvir Gaming Neon TG Logo" class="brand-logo" />
-        <span>Tanvir Gaming</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#projects-devlog">Projects &amp; Devlog</a>
-        <a href="#playlist">Videos &amp; Streams</a>
-        <a href="#contact">Connect</a>
-      </nav>
-      <a id="subscribeBtn" href="https://www.youtube.com/@tanvir1113" target="_blank" rel="noopener noreferrer" class="btn btn-danger">
-        Subscribe on YouTube
-      </a>
+    <div class="brand">
+      <span class="brand-logo">TG</span>
+      <span>TANVIR GAMING</span>
     </div>
+    <nav>
+      <a href="#" class="active">HOME</a>
+      <a href="#">LIBRARY</a>
+      <a href="#">PLAYED</a>
+      <a href="#">TOP 10</a>
+      <a href="#">DEVLOG</a>
+    </nav>
   </header>
 
-  <main id="home" class="container">
-    <section class="hero">
-      <div>
-        <div class="hero-brand">
-          <img src="assets/tg-neon-logo.png" alt="Tanvir Gaming Logo" class="hero-logo" />
-          <div class="eyebrow">Live Gaming &amp; Dev Hub</div>
-        </div>
-        <h1>Welcome to <span>Tanvir Gaming</span></h1>
-        <p>
-          YouTube live streams, latest uploaded videos, mobile &amp; PC gaming setups, and behind-the-scenes
-          development updates from Dhaka—all in one sleek dark-themed hub.
-        </p>
-        <div class="hero-actions">
-          <a href="#playlist" class="btn btn-primary">Watch Player &amp; Videos</a>
-          <a href="#projects-devlog" class="btn btn-secondary">Explore Projects &amp; Devlog</a>
-        </div>
+  <section class="hero">
+    <!-- Status Badge directly above the central TG logo -->
+    <div class="status-container">
+      <div id="liveBadge" class="live-badge online">
+        <span class="dot"></span>
+        <span id="statusText">তানভীর অনলাইন (LIVE NOW)</span>
       </div>
+      <div id="streamTime" class="stream-time">YouTube Live • Started 18 mins ago</div>
+      <button class="toggle-btn" onclick="toggleStatus()">Switch Preview (Online / Offline)</button>
+    </div>
 
-      <aside class="hero-panel">
-        <h3 style="margin-bottom: 0.4rem;">Channel Snapshot</h3>
-        <p style="color: var(--text-muted); font-size: 0.92rem;">
-          Connect your YouTube Data API v3 key inside <code>YT_CONFIG</code> below to automatically pull live stats,
-          active streams, and recent uploads or stream replays.
-        </p>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-value" id="statSubs">--</div>
-            <div class="stat-label">Subscribers</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="statViews">--</div>
-            <div class="stat-label">Total Views</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="statVideos">--</div>
-            <div class="stat-label">Uploads</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="statLiveCount">0</div>
-            <div class="stat-label">Active Streams</div>
-          </div>
-        </div>
-      </aside>
+    <div class="tg-logo">TG</div>
+    <h1>TANVIR GAMING HUB</h1>
+    <p>Your Ultimate Gaming Experience</p>
+
+    <div class="hero-buttons">
+      <button class="btn-red">EXPLORE LIBRARY</button>
+      <button class="btn-green">VIEW DEVLOG</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="panel">
+      <h2>INTERACTIVE GAME LIBRARY</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterGames('all', this)">ALL</button>
+        <button class="filter-btn" onclick="filterGames('action', this)">ACTION</button>
+        <button class="filter-btn" onclick="filterGames('survival', this)">SURVIVAL</button>
+        <button class="filter-btn" onclick="filterGames('sports', this)">SPORTS</button>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <div class="game-card" data-category="survival"><strong>Once Human</strong><br><small>Survival</small></div>
+        <div class="game-card" data-category="sports"><strong>eFootball 2026</strong><br><small>Sports</small></div>
+        <div class="game-card" data-category="action"><strong>PUBG Mobile</strong><br><small>Action</small></div>
+        <div class="game-card" data-category="action"><strong>Genshin Impact</strong><br><small>Action RPG</small></div>
+        <div class="game-card" data-category="survival"><strong>Dhaka Zombie 3D</strong><br><small>Devlog</small></div>
+      </div>
     </section>
 
-    <section id="projects-devlog">
-      <div class="section-header">
-        <div>
-          <h2>Projects &amp; Devlog</h2>
-          <p>Click the project card to jump directly to the video player or open YouTube updates.</p>
-        </div>
+    <aside class="panel">
+      <h2>MY PLAYED GAMES</h2>
+      <div class="played-item">
+        <div style="display:flex; justify-content:space-between;"><strong>Once Human</strong><span>85%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
       </div>
-
-      <a href="#playlist" class="game-card-link" aria-label="Jump to Videos & Streams for Dhaka City 3D Zombie Survival Game">
-        <article class="featured-card">
-          <div>
-            <div class="eyebrow" style="margin-bottom: 0.9rem;">Featured Project</div>
-            <h2>Dhaka City 3D Zombie Survival Game</h2>
-            <p style="color: var(--text-muted); margin-top: 0.75rem;">
-              An upcoming 3D zombie survival experience set in Dhaka City, featuring atmospheric visuals
-              inspired by modern tactical survival games, radio signal decoding, and survival storytelling.
-            </p>
-            <div class="tag-list">
-              <span class="tag">3D Survival</span>
-              <span class="tag">Dhaka City</span>
-              <span class="tag">Devlog</span>
-              <span class="tag">Action</span>
-            </div>
-            <span class="btn btn-primary">Go to Videos &amp; Streams</span>
-          </div>
-          <div class="thumb" style="border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.35); box-shadow: 0 0 28px rgba(0, 229, 255, 0.15);">
-            <img src="assets/dhaka-zombie-concept.png" alt="Dhaka City 3D Zombie Survival Game concept art" />
-          </div>
-        </article>
-      </a>
-    </section>
-
-    <section id="playlist">
-      <div class="section-header">
-        <div>
-          <h2 id="playlistHeading">Featured Player &amp; Videos</h2>
-          <p id="playlistSubheading">
-            Automatically plays your active live stream—or shows a clickable thumbnail preview for your latest uploads and past stream recordings when offline.
-          </p>
-        </div>
-        <a id="channelLink" href="https://www.youtube.com/@tanvir1113" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          Open YouTube Channel
-        </a>
+      <div class="played-item">
+        <div style="display:flex; justify-content:space-between;"><strong>eFootball 2026</strong><span>95%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
       </div>
-
-      <div id="ytStatus" class="status-banner"></div>
-
-      <div class="player-shell" id="playerShell">
-        <div class="player-frame-wrap" id="playerFrameWrap">
-          <a
-            class="player-poster"
-            id="playerFallbackLink"
-            href="https://www.youtube.com/@tanvir1113"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Tanvir Gaming on YouTube"
-          >
-            <img src="assets/dhaka-zombie-concept.png" alt="Tanvir Gaming preview thumbnail" />
-            <div class="player-poster-overlay">
-              <div class="play-button" aria-hidden="true">
-                <div class="play-triangle"></div>
-              </div>
-              <span class="player-poster-label">Open on YouTube</span>
-            </div>
-          </a>
-        </div>
-        <div class="player-meta">
-          <div class="player-info">
-            <div class="player-title-row">
-              <span id="playerBadge" class="badge-offline">Stream Offline</span>
-              <div class="player-title" id="playerTitle">Watch on Tanvir Gaming</div>
-            </div>
-            <div class="player-subtitle" id="playerSubtitle">Connect your channel to populate the video player.</div>
-          </div>
-          <a id="playerWatchBtn" href="https://www.youtube.com/@tanvir1113" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            Watch on YouTube
-          </a>
-        </div>
+      <div class="played-item">
+        <div style="display:flex; justify-content:space-between;"><strong>PUBG Mobile</strong><span>70%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
       </div>
-
-      <div id="playlistGrid" class="video-grid"></div>
-    </section>
+    </aside>
   </main>
 
-  <footer id="contact">
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> Tanvir Gaming. All rights reserved.</div>
-      <div>Keep <code>assets/tg-neon-logo.png</code> and <code>assets/dhaka-zombie-concept.png</code> alongside <code>index.html</code>.</div>
-    </div>
-  </footer>
-
   <script>
-    const YT_CONFIG = {
-      API_KEY: "YOUR_YOUTUBE_DATA_API_V3_KEY",
-      CHANNEL_ID: "YOUR_YOUTUBE_CHANNEL_ID",
-      MAX_RESULTS: 12,
-    };
+    let isOnline = true;
 
-    let currentVideoId = null;
+    function toggleStatus() {
+      isOnline = !isOnline;
+      const badge = document.getElementById('liveBadge');
+      const text = document.getElementById('statusText');
+      const time = document.getElementById('streamTime');
 
-    function formatCompactNumber(num) {
-      const n = Number(num);
-      if (!Number.isFinite(n)) return "--";
-      return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    function getStatusBadgeMeta(isOnline) {
       if (isOnline) {
-        return { className: "badge-online", label: "Tanvir Online" };
-      }
-      return { className: "badge-offline", label: "Stream Offline" };
-    }
-
-    function getCardBadgeMeta(kind) {
-      if (kind === "live") {
-        return { className: "badge-online", label: "Tanvir Online" };
-      }
-      if (kind === "replay") {
-        return { className: "badge-replay", label: "Replay" };
-      }
-      return { className: "badge-vod", label: "Video" };
-    }
-
-    function setPlayerBadge(isOnline) {
-      const badgeEl = document.getElementById("playerBadge");
-      const meta = getStatusBadgeMeta(isOnline);
-      badgeEl.className = meta.className;
-      badgeEl.textContent = meta.label;
-      badgeEl.style.display = "inline-block";
-    }
-
-    function renderFallbackPoster(opts = {}) {
-      const wrap = document.getElementById("playerFrameWrap");
-      const titleEl = document.getElementById("playerTitle");
-      const subtitleEl = document.getElementById("playerSubtitle");
-      const watchBtn = document.getElementById("playerWatchBtn");
-
-      const thumbSrc = opts.thumb || "assets/dhaka-zombie-concept.png";
-      const label = opts.label || "Watch on YouTube";
-      const href = opts.href || "https://www.youtube.com/@tanvir1113";
-
-      wrap.innerHTML = `
-        <a
-          class="player-poster"
-          href="${escapeHtml(href)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="${escapeHtml(label)}"
-        >
-          <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(opts.title || "Tanvir Gaming preview")}" />
-          <div class="player-poster-overlay">
-            <div class="play-button" aria-hidden="true">
-              <div class="play-triangle"></div>
-            </div>
-            <span class="player-poster-label">${escapeHtml(label)}</span>
-          </div>
-        </a>
-      `;
-
-      setPlayerBadge(false);
-      if (opts.title) titleEl.textContent = opts.title;
-      if (opts.subtitle) subtitleEl.textContent = opts.subtitle;
-      watchBtn.href = href;
-      watchBtn.style.display = "inline-flex";
-    }
-
-    function embedYouTubeIframe(video) {
-      const wrap = document.getElementById("playerFrameWrap");
-      const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(video.videoId)}?rel=0&modestbranding=1&autoplay=1`;
-      wrap.innerHTML = `
-        <iframe
-          src="${embedUrl}"
-          title="${escapeHtml(video.title)}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      `;
-    }
-
-    function loadVideoIntoPlayer(video, autoEmbed = false) {
-      if (!video || !video.videoId) return;
-      currentVideoId = video.videoId;
-
-      const wrap = document.getElementById("playerFrameWrap");
-      const titleEl = document.getElementById("playerTitle");
-      const subtitleEl = document.getElementById("playerSubtitle");
-      const watchBtn = document.getElementById("playerWatchBtn");
-      const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
-
-      const isOnline = video.kind === "live";
-      setPlayerBadge(isOnline);
-
-      if (isOnline || autoEmbed) {
-        embedYouTubeIframe(video);
+        badge.className = 'live-badge online';
+        text.textContent = 'তানভীর অনলাইন (LIVE NOW)';
+        time.textContent = 'YouTube Live • Started 18 mins ago';
       } else {
-        const thumbSrc = video.thumb || `https://img.youtube.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`;
-        wrap.innerHTML = `
-          <button
-            type="button"
-            class="player-poster"
-            id="posterPlayBtn"
-            aria-label="Play ${escapeHtml(video.title)}"
-          >
-            <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(video.title)}" />
-            <div class="player-poster-overlay">
-              <div class="play-button" aria-hidden="true">
-                <div class="play-triangle"></div>
-              </div>
-              <span class="player-poster-label">Play Video</span>
-            </div>
-          </button>
-        `;
-        const posterBtn = document.getElementById("posterPlayBtn");
-        if (posterBtn) {
-          posterBtn.addEventListener("click", () => embedYouTubeIframe(video));
-        }
+        badge.className = 'live-badge offline';
+        text.textContent = 'তানভীর অফলাইন';
+        time.textContent = 'Last live on YouTube • 2 hours ago';
       }
+    }
 
-      titleEl.textContent = video.title;
-      subtitleEl.textContent = video.metaText || "Streaming from Tanvir Gaming on YouTube";
-      watchBtn.href = watchUrl;
-      watchBtn.style.display = "inline-flex";
+    function filterGames(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-      document.querySelectorAll(".video-card").forEach((card) => {
-        card.classList.toggle("active", card.dataset.videoId === video.videoId);
+      document.querySelectorAll('.game-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
       });
     }
-
-    function renderPlaylist(items, isLiveMode) {
-      const grid = document.getElementById("playlistGrid");
-      const heading = document.getElementById("playlistHeading");
-      const subheading = document.getElementById("playlistSubheading");
-
-      const validItems = (items || []).filter(
-        (item) => item && typeof item.videoId === "string" && item.videoId.trim().length > 0
-      );
-
-      if (isLiveMode) {
-        heading.textContent = "Live Now & Active Streams";
-        subheading.textContent = "Tanvir Gaming is live right now. Select any active stream below to load it in the player.";
-      } else {
-        heading.textContent = "Latest Videos & Stream Recordings";
-        subheading.textContent = "Currently offline—click the thumbnail preview to play the latest video or browse past stream recordings below.";
-      }
-
-      if (validItems.length === 0) {
-        setPlayerBadge(false);
-        const channelUrl = document.getElementById("channelLink").href || "https://www.youtube.com/@tanvir1113";
-        renderFallbackPoster({
-          thumb: "assets/dhaka-zombie-concept.png",
-          title: "Watch on Tanvir Gaming",
-          subtitle: "Stream is currently offline. Visit YouTube for upcoming streams and uploads.",
-          label: "Open on YouTube",
-          href: channelUrl,
-        });
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            No uploaded videos or stream recordings were found for this channel yet.
-          </div>
-        `;
-        return;
-      }
-
-      loadVideoIntoPlayer(validItems[0], isLiveMode);
-
-      grid.innerHTML = validItems
-        .map((item) => {
-          const badge = getCardBadgeMeta(item.kind);
-          const isActive = item.videoId === currentVideoId ? " active" : "";
-          return `
-            <button
-              type="button"
-              class="video-card${isActive}"
-              data-video-id="${escapeHtml(item.videoId)}"
-              aria-label="Play ${escapeHtml(item.title)}"
-            >
-              <div class="thumb">
-                ${item.thumb ? `<img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" />` : "YOUTUBE VIDEO"}
-                <span class="${badge.className}">${badge.label}</span>
-              </div>
-              <div class="video-body">
-                <div class="video-title">${escapeHtml(item.title)}</div>
-                <div class="video-meta">${escapeHtml(item.metaText || "Watch on Tanvir Gaming")}</div>
-              </div>
-            </button>
-          `;
-        })
-        .join("");
-
-      const byId = new Map(validItems.map((item) => [item.videoId, item]));
-      grid.querySelectorAll(".video-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const selected = byId.get(card.dataset.videoId);
-          if (selected) {
-            loadVideoIntoPlayer(selected, selected.kind === "live");
-            document.getElementById("playerShell").scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      });
-    }
-
-    function mapSearchItems(items, kind) {
-      return (items || [])
-        .filter((item) => item?.id?.videoId)
-        .map((item) => {
-          const publishedAt = item.snippet?.publishedAt || "";
-          const dateLabel = publishedAt ? new Date(publishedAt).toLocaleDateString() : "";
-          const prefix =
-            kind === "live" ? "Started live" : kind === "replay" ? "Streamed" : "Uploaded";
-          return {
-            videoId: item.id.videoId,
-            title: item.snippet?.title || "Untitled Video",
-            publishedAt,
-            metaText: dateLabel ? `${prefix} ${dateLabel}` : "Available on YouTube",
-            thumb:
-              item.snippet?.thumbnails?.high?.url ||
-              item.snippet?.thumbnails?.medium?.url ||
-              item.snippet?.thumbnails?.default?.url ||
-              "",
-            kind,
-          };
-        });
-    }
-
-    async function loadYouTubeContent() {
-      const statusEl = document.getElementById("ytStatus");
-      const liveCountEl = document.getElementById("statLiveCount");
-      const isConfigured =
-        YT_CONFIG.API_KEY &&
-        YT_CONFIG.CHANNEL_ID &&
-        !YT_CONFIG.API_KEY.startsWith("YOUR_") &&
-        !YT_CONFIG.CHANNEL_ID.startsWith("YOUR_");
-
-      if (!isConfigured) {
-        statusEl.style.display = "block";
-        statusEl.innerHTML =
-          "Add your YouTube API key and Channel ID inside <strong>YT_CONFIG</strong> to auto-load active streams, or fall back to your latest uploads and past stream recordings when offline.";
-        renderPlaylist([], false);
-        return;
-      }
-
-      const channelUrl = `https://www.youtube.com/channel/${encodeURIComponent(YT_CONFIG.CHANNEL_ID)}`;
-      document.getElementById("subscribeBtn").href = `${channelUrl}?sub_confirmation=1`;
-      document.getElementById("channelLink").href = channelUrl;
-
-      const base = "https://www.googleapis.com/youtube/v3";
-      const key = encodeURIComponent(YT_CONFIG.API_KEY);
-      const cid = encodeURIComponent(YT_CONFIG.CHANNEL_ID);
-      const max = YT_CONFIG.MAX_RESULTS;
-
-      try {
-        const [statsRes, liveRes, replayRes, uploadsRes] = await Promise.all([
-          fetch(`${base}/channels?part=statistics&id=${cid}&key=${key}`),
-          fetch(`${base}/search?part=snippet&channelId=${cid}&eventType=live&type=video&order=date&maxResults=${max}&key=${key}`),
-          fetch(`${base}/search?part=snippet&channelId=${cid}&eventType=completed&type=video&order=date&maxResults=${max}&key=${key}`),
-          fetch(`${base}/search?part=snippet&channelId=${cid}&type=video&order=date&maxResults=${max}&key=${key}`),
-        ]);
-
-        if (!statsRes.ok || !liveRes.ok) {
-          throw new Error("YouTube API request failed. Check your API key and Channel ID.");
-        }
-
-        const [statsJson, liveJson, replayJson, uploadsJson] = await Promise.all([
-          statsRes.json(),
-          liveRes.json(),
-          replayRes.ok ? replayRes.json() : Promise.resolve({ items: [] }),
-          uploadsRes.ok ? uploadsRes.json() : Promise.resolve({ items: [] }),
-        ]);
-
-        const stats = statsJson.items?.[0]?.statistics;
-        if (stats) {
-          document.getElementById("statSubs").textContent = formatCompactNumber(stats.subscriberCount);
-          document.getElementById("statViews").textContent = formatCompactNumber(stats.viewCount);
-          document.getElementById("statVideos").textContent = formatCompactNumber(stats.videoCount);
-        }
-
-        const activeStreams = mapSearchItems(
-          (liveJson.items || []).filter((item) => item?.snippet?.liveBroadcastContent === "live"),
-          "live"
-        );
-        liveCountEl.textContent = String(activeStreams.length);
-
-        statusEl.style.display = "none";
-
-        if (activeStreams.length > 0) {
-          renderPlaylist(activeStreams, true);
-          return;
-        }
-
-        const replays = mapSearchItems(replayJson.items || [], "replay");
-        const uploads = mapSearchItems(uploadsJson.items || [], "vod");
-
-        const seen = new Set();
-        const fallbackItems = [];
-        for (const item of [...replays, ...uploads]) {
-          if (!seen.has(item.videoId)) {
-            seen.add(item.videoId);
-            fallbackItems.push(item);
-          }
-        }
-
-        fallbackItems.sort((a, b) => {
-          const tA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-          const tB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-          return tB - tA;
-        });
-
-        renderPlaylist(fallbackItems.slice(0, max), false);
-      } catch (err) {
-        statusEl.style.display = "block";
-        statusEl.textContent = err.message || "Could not load YouTube videos or streams.";
-        renderPlaylist([], false);
-      }
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    loadYouTubeContent();
   </script>
 </body>
 </html>
