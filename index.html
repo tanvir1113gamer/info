@@ -117,7 +117,7 @@
             margin-bottom: 20px;
         }
 
-        /* ইউটিউব প্লেয়ার */
+        /* ইউটিউব প্লেয়ার */
         .player {
             background: #161b22;
             padding: 15px;
@@ -168,6 +168,68 @@
             color: #9ca3af;
         }
 
+        /* লাইভ হিস্ট্রি কার্ডের জন্য আলাদা স্টাইল */
+        .history-card {
+            background: #161b22;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #21262d;
+            border-top: 3px solid #e11d48;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .history-card:hover {
+            transform: translateY(-4px);
+        }
+        .history-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #000;
+        }
+        .history-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #00f0ff;
+            font-weight: 600;
+        }
+        .history-title {
+            color: #fff;
+            font-size: 17px;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .history-desc {
+            color: #9ca3af;
+            font-size: 14px;
+            margin: 0;
+            flex: 1;
+        }
+        .watch-link {
+            display: inline-block;
+            margin-top: 10px;
+            text-align: center;
+            background: #e11d48;
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .watch-link:hover {
+            opacity: 0.9;
+        }
+
         /* ফুটার */
         footer {
             text-align: center;
@@ -179,7 +241,7 @@
             border-top: 1px solid #21262d;
         }
 
-        /* মোবাইল ভার্সনের জন্য আলাদা সেটআপ (স্ক্রিন ৭৬৮ পিক্সেলের কম হলে) */
+        /* মোবাইল ভার্সনের জন্য আলাদা সেটআপ */
         @media (max-width: 768px) {
             header {
                 flex-direction: column;
@@ -235,7 +297,7 @@
         <div class="brand">TANVIR GAMING</div>
         <nav>
             <a href="#live">Live</a>
-            <a href="#story">History</a>
+            <a href="#history">History</a>
             <a href="#games">Games</a>
         </nav>
     </header>
@@ -245,7 +307,7 @@
         <p>From 8-bit consoles to modern live streams.</p>
         <div class="btn-group">
             <a href="#live" class="btn">Watch Live</a>
-            <a href="https://youtube.com" target="_blank" class="btn yt">YouTube Channel</a>
+            <a href="https://youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww" target="_blank" class="btn yt">YouTube Channel</a>
         </div>
     </section>
 
@@ -254,6 +316,14 @@
             <h2>Live & Latest Gameplay</h2>
             <div class="player">
                 <div class="frame" id="video-box"></div>
+            </div>
+        </section>
+
+        <!-- নতুন অটোমেটিক লাইভ হিস্ট্রি সেকশন -->
+        <section id="history">
+            <h2>Live Stream History</h2>
+            <div class="grid" id="stream-history-list">
+                <p style="color:#9ca3af;">লাইভ হিস্ট্রি লোড হচ্ছে...</p>
             </div>
         </section>
 
@@ -297,11 +367,90 @@
     <footer>© 2026 Tanvir Gaming (@tanvir1113)</footer>
 
     <script>
+        // ১. মেইন ইউটিউব প্লেয়ার (তোমার চ্যানেলের আপলোড প্লেলিস্ট)
         const domain = "https://www.youtube.com";
         const path = "/embed/videoseries?list=";
         const pId = "UUcxv2mRK56X5qWJwat_F6ww";
         const params = "&autoplay=1&mute=1";
         document.getElementById("video-box").innerHTML = '<iframe src="' + domain + path + pId + params + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+
+        // ২. অটোমেটিক লাইভ স্ট্রিম হিস্ট্রি লোডার
+        const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
+        const API_KEY = "YOUR_YOUTUBE_API_KEY"; // <-- এখানে তোমার YouTube Data API Key বসাও
+
+        function formatDuration(iso) {
+            const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+            if (!m) return "N/A";
+            const h = m[1] ? m[1] + " ঘণ্টা " : "";
+            const min = m[2] ? m[2] + " মিনিট" : "";
+            const s = (!m[1] && !m[2] && m[3]) ? m[3] + " সেকেন্ড" : "";
+            return (h + min + s).trim() || "লাইভ";
+        }
+
+        async function loadStreamHistory() {
+            const container = document.getElementById("stream-history-list");
+
+            if (API_KEY === "YOUR_YOUTUBE_API_KEY" || !API_KEY) {
+                container.innerHTML = `
+                    <div class="history-card">
+                        <div class="history-body">
+                            <div class="history-meta"><span>📅 ডেমো</span><span>⏱️ API Key প্রয়োজন</span></div>
+                            <h3 class="history-title">অটো হিস্ট্রি চালু করতে API Key বসাও</h3>
+                            <p class="history-desc">কোডের ভেতরে YOUR_YOUTUBE_API_KEY জায়গায় তোমার YouTube Data API v3 Key বসালেই তোমার সব পুরনো লাইভের তারিখ, সময় ও বিবরণ অটোমেটিক চলে আসবে।</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                // শেষ হওয়া লাইভ স্ট্রিমগুলো খুঁজে আনা
+                const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${CHANNEL_ID}&eventType=completed&type=video&order=date&maxResults=6&key=${API_KEY}`;
+                const searchRes = await fetch(searchUrl);
+                const searchData = await searchRes.json();
+
+                if (!searchData.items || searchData.items.length === 0) {
+                    container.innerHTML = `<p style="color:#9ca3af;">এখনো কোনো সম্পন্ন লাইভ স্ট্রিম পাওয়া যায়নি।</p>`;
+                    return;
+                }
+
+                // প্রতিটি ভিডিওর সময়কাল (Duration) আনার জন্য videoIds নেওয়া
+                const videoIds = searchData.items.map(item => item.id.videoId).join(",");
+                const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,snippet&id=${videoIds}&key=${API_KEY}`;
+                const detailsRes = await fetch(detailsUrl);
+                const detailsData = await detailsRes.json();
+
+                container.innerHTML = detailsData.items.map(video => {
+                    const title = video.snippet.title;
+                    const desc = (video.snippet.description || "কোনো বিবরণ দেওয়া নেই।").slice(0, 100) + "...";
+                    const thumb = video.snippet.thumbnails.medium.url;
+                    const date = new Date(video.snippet.publishedAt).toLocaleDateString("bn-BD", {
+                        year: "numeric", month: "short", day: "numeric"
+                    });
+                    const duration = formatDuration(video.contentDetails.duration);
+                    const url = `https://www.youtube.com/watch?v=${video.id}`;
+
+                    return `
+                        <div class="history-card">
+                            <img src="${thumb}" alt="${title}" class="history-thumb">
+                            <div class="history-body">
+                                <div class="history-meta">
+                                    <span>📅 ${date}</span>
+                                    <span>⏱️ ${duration}</span>
+                                </div>
+                                <h3 class="history-title">${title}</h3>
+                                <p class="history-desc">${desc}</p>
+                                <a href="${url}" target="_blank" class="watch-link">ভিডিও দেখুন</a>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                container.innerHTML = `<p style="color:#e11d48;">হিস্ট্রি লোড করতে সমস্যা হয়েছে। API Key ঠিক আছে কিনা যাচাই করো।</p>`;
+            }
+        }
+
+        loadStreamHistory();
     </script>
 </body>
 </html>
