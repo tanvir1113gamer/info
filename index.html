@@ -1,456 +1,626 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tanvir Gaming | Live</title>
-    <style>
-        /* সব ডিভাইসের জন্য বেসিক সেটআপ */
-        * {
-            box-sizing: border-box;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            margin: 0;
-            background: #0a0b0e;
-            color: #d1d5db;
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanvir Gaming | Official Gaming Hub</title>
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-panel: #111520;
+      --bg-card: #161b2a;
+      --border: #252d42;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #00e5ff;
+      --accent-2: #ff3d71;
+      --accent-glow: rgba(0, 229, 255, 0.25);
+    }
 
-        /* হেডার (পিসি ও মোবাইল ফ্রেন্ডলি) */
-        header {
-            background: #161b22;
-            padding: 15px 5%;
-            border-bottom: 2px solid #00f0ff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .brand {
-            font-size: 22px;
-            font-weight: bold;
-            color: #00f0ff;
-            letter-spacing: 1px;
-        }
-        nav {
-            display: flex;
-            gap: 15px;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        nav a:hover {
-            color: #00f0ff;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* ব্যানার সেকশন */
-        .banner {
-            text-align: center;
-            padding: 70px 20px;
-            background: linear-gradient(180deg, #12161f 0%, #0a0b0e 100%);
-        }
-        .banner h1 {
-            font-size: 42px;
-            color: #fff;
-            margin: 0 0 12px;
-            line-height: 1.2;
-        }
-        .banner span {
-            color: #00f0ff;
-        }
-        .banner p {
-            font-size: 18px;
-            color: #9ca3af;
-            max-width: 600px;
-            margin: 0 auto 20px;
-        }
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .btn {
-            display: inline-block;
-            background: #00f0ff;
-            color: #000;
-            padding: 12px 26px;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
-        }
-        .yt {
-            background: #e11d48;
-            color: #fff;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* মেইন কন্টেন্ট */
-        .wrap {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        section {
-            margin-top: 50px;
-        }
-        h2 {
-            color: #00f0ff;
-            border-left: 4px solid #00f0ff;
-            padding-left: 12px;
-            font-size: 26px;
-            margin-bottom: 20px;
-        }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #131c31 0%, var(--bg-dark) 50%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-        /* ইউটিউব প্লেয়ার */
-        .player {
-            background: #161b22;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid #21262d;
-        }
-        .frame {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            background: #000;
-            border-radius: 8px;
-        }
-        .frame iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        /* গ্রিড ও কার্ড */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background: #161b22;
-            padding: 22px;
-            border-radius: 10px;
-            border-top: 3px solid #00f0ff;
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-        }
-        .card h3 {
-            color: #fff;
-            margin: 0 0 10px;
-            font-size: 20px;
-        }
-        .card p {
-            margin: 0;
-            color: #9ca3af;
-        }
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* লাইভ হিস্ট্রি কার্ডের জন্য আলাদা স্টাইল */
-        .history-card {
-            background: #161b22;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #21262d;
-            border-top: 3px solid #e11d48;
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-        .history-card:hover {
-            transform: translateY(-4px);
-        }
-        .history-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            background: #000;
-        }
-        .history-body {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-        .history-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #00f0ff;
-            font-weight: 600;
-        }
-        .history-title {
-            color: #fff;
-            font-size: 17px;
-            margin: 0;
-            line-height: 1.4;
-        }
-        .history-desc {
-            color: #9ca3af;
-            font-size: 14px;
-            margin: 0;
-            flex: 1;
-        }
-        .watch-link {
-            display: inline-block;
-            margin-top: 10px;
-            text-align: center;
-            background: #e11d48;
-            color: #fff;
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .watch-link:hover {
-            opacity: 0.9;
-        }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-        /* ফুটার */
-        footer {
-            text-align: center;
-            padding: 25px 15px;
-            background: #161b22;
-            margin-top: 60px;
-            font-size: 14px;
-            color: #9ca3af;
-            border-top: 1px solid #21262d;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-        /* মোবাইল ভার্সনের জন্য আলাদা সেটআপ */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-                padding: 15px 15px;
-            }
-            .brand {
-                font-size: 20px;
-            }
-            nav {
-                justify-content: center;
-                gap: 20px;
-                font-size: 15px;
-            }
-            .banner {
-                padding: 45px 15px;
-            }
-            .banner h1 {
-                font-size: 30px;
-            }
-            .banner p {
-                font-size: 15px;
-            }
-            .btn-group {
-                flex-direction: column;
-                align-items: stretch;
-                max-width: 280px;
-                margin: 0 auto;
-            }
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-            .wrap {
-                padding: 0 15px;
-                margin: 25px auto;
-            }
-            h2 {
-                font-size: 22px;
-            }
-            .player {
-                padding: 8px;
-            }
-            .grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-        }
-    </style>
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #05070a;
+      font-weight: 900;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #00b8d4);
+      color: #041016;
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), #7c4dff, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-panel {
+      background: linear-gradient(160deg, var(--bg-card), var(--bg-panel));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-box {
+      background: rgba(9, 11, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    /* Featured Project */
+    .featured-card {
+      background: linear-gradient(135deg, rgba(22, 27, 42, 0.95), rgba(14, 24, 38, 0.95));
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 20px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Video Grid */
+    .status-banner {
+      display: none;
+      margin-bottom: 1.5rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(255, 61, 113, 0.12);
+      border: 1px solid rgba(255, 61, 113, 0.35);
+      color: #ffd0dc;
+      font-size: 0.92rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1b2438, #0f1420);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .video-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .video-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="brand">TANVIR GAMING</div>
-        <nav>
-            <a href="#live">Live</a>
-            <a href="#history">History</a>
-            <a href="#games">Games</a>
-        </nav>
-    </header>
+  <header>
+    <div class="nav">
+      <a href="#home" class="brand">
+        <span class="brand-badge">TG</span>
+        <span>Tanvir Gaming</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#featured">Featured Game</a>
+        <a href="#videos">Latest Videos</a>
+        <a href="#contact">Connect</a>
+      </nav>
+      <a id="subscribeBtn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-danger">
+        Subscribe on YouTube
+      </a>
+    </div>
+  </header>
 
-    <section class="banner">
-        <h1>Gaming Since the <span>'90s</span></h1>
-        <p>From 8-bit consoles to modern live streams.</p>
-        <div class="btn-group">
-            <a href="#live" class="btn">Watch Live</a>
-            <a href="https://youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww" target="_blank" class="btn yt">YouTube Channel</a>
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">● Live Gaming & Dev Hub</div>
+        <h1>Welcome to <span>Tanvir Gaming</span></h1>
+        <p>
+          Gameplay videos, mobile & PC gaming setups, live streams, and behind-the-scenes
+          development updates from Dhaka—all in one sleek dark-themed hub.
+        </p>
+        <div class="hero-actions">
+          <a href="#videos" class="btn btn-primary">Watch Latest Videos</a>
+          <a href="#featured" class="btn btn-secondary">Explore Featured Project</a>
         </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h3 style="margin-bottom: 0.4rem;">Channel Snapshot</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Connect your YouTube Data API v3 key inside <code>YT_CONFIG</code> below to automatically pull live stats and uploads.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="statSubs">--</div>
+            <div class="stat-label">Subscribers</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statViews">--</div>
+            <div class="stat-label">Total Views</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statVideos">--</div>
+            <div class="stat-label">Uploads</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">LIVE</div>
+            <div class="stat-label">Status Ready</div>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <div class="wrap">
-        <section id="live">
-            <h2>Live & Latest Gameplay</h2>
-            <div class="player">
-                <div class="frame" id="video-box"></div>
-            </div>
-        </section>
+    <!-- Featured Project -->
+    <section id="featured">
+      <div class="featured-card">
+        <div>
+          <div class="eyebrow">Featured Devlog</div>
+          <h2>Dhaka City 3D Zombie Survival Game</h2>
+          <p style="color: var(--text-muted); margin-top: 0.75rem;">
+            An upcoming 3D zombie survival experience set in Dhaka City, featuring atmospheric visuals
+            inspired by modern tactical survival games, radio signal decoding, and survival storytelling.
+          </p>
+          <div class="tag-list">
+            <span class="tag">3D Survival</span>
+            <span class="tag">Dhaka City</span>
+            <span class="tag">Devlog</span>
+            <span class="tag">Action</span>
+          </div>
+          <a href="#videos" class="btn btn-primary">Follow Devlog Updates</a>
+        </div>
+        <div class="thumb" style="border-radius: 16px; border: 1px solid var(--border);">
+          <span>DHAKA SURVIVAL PREVIEW</span>
+        </div>
+      </div>
+    </section>
 
-        <!-- নতুন অটোমেটিক লাইভ হিস্ট্রি সেকশন -->
-        <section id="history">
-            <h2>Live Stream History</h2>
-            <div class="grid" id="stream-history-list">
-                <p style="color:#9ca3af;">লাইভ হিস্ট্রি লোড হচ্ছে...</p>
-            </div>
-        </section>
+    <!-- Latest Videos -->
+    <section id="videos">
+      <div class="section-header">
+        <div>
+          <h2>Latest Videos</h2>
+          <p>Automatically synced from YouTube when <code>YT_CONFIG</code> is configured.</p>
+        </div>
+        <a id="channelLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Open YouTube Channel
+        </a>
+      </div>
 
-        <section id="story">
-            <h2>Gaming Timeline</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>🕹️ 1990 – 2000</h3>
-                    <p>Cartridge consoles, Contra, Super Mario, and arcade classics.</p>
-                </div>
-                <div class="card">
-                    <h3>💻 2000 – 2015</h3>
-                    <p>GTA Vice City, Project IGI, Need for Speed, and Counter-Strike.</p>
-                </div>
-                <div class="card">
-                    <h3>🎥 Present Era</h3>
-                    <p>Modern and retro live streams in free time.</p>
-                </div>
-            </div>
-        </section>
+      <div id="ytStatus" class="status-banner"></div>
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+  </main>
 
-        <section id="games">
-            <h2>Games I Play</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>🎯 Shooters</h3>
-                    <p>PUBG, Call of Duty, and Valorant.</p>
-                </div>
-                <div class="card">
-                    <h3>🌍 Open World & Casual</h3>
-                    <p>GTA V, 8 Ball Pool, and Red Dead Redemption 2.</p>
-                </div>
-                <div class="card">
-                    <h3>👾 Retro Classics</h3>
-                    <p>Nostalgic '90s titles.</p>
-                </div>
-            </div>
-        </section>
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Tanvir Gaming. All rights reserved.</div>
+      <div>Built as a standalone HTML file — rename <code>index.txt</code> to <code>index.html</code> to launch.</div>
     </div>
+  </footer>
 
-    <footer>© 2026 Tanvir Gaming (@tanvir1113)</footer>
+  <script>
+    // =========================================================================
+    // YouTube Configuration — replace these values with your own details
+    // =========================================================================
+    const YT_CONFIG = {
+      API_KEY: "YOUR_YOUTUBE_DATA_API_V3_KEY",
+      CHANNEL_ID: "YOUR_YOUTUBE_CHANNEL_ID",
+      MAX_RESULTS: 6,
+    };
 
-    <script>
-        // ১. মেইন ইউটিউব প্লেয়ার (তোমার চ্যানেলের আপলোড প্লেলিস্ট)
-        const domain = "https://www.youtube.com";
-        const path = "/embed/videoseries?list=";
-        const pId = "UUcxv2mRK56X5qWJwat_F6ww";
-        const params = "&autoplay=1&mute=1";
-        document.getElementById("video-box").innerHTML = '<iframe src="' + domain + path + pId + params + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    const FALLBACK_VIDEOS = [
+      {
+        title: "Tanvir Gaming — Channel Intro & Setup Tour",
+        date: "Sample Entry",
+        thumb: "",
+        url: "https://www.youtube.com/",
+        duration: "08:24",
+      },
+      {
+        title: "Dhaka City 3D Zombie Survival — Concept & Devlog #1",
+        date: "Sample Entry",
+        thumb: "",
+        url: "https://www.youtube.com/",
+        duration: "12:10",
+      },
+      {
+        title: "Mobile Gaming Tips & Controller Gameplay Highlights",
+        date: "Sample Entry",
+        thumb: "",
+        url: "https://www.youtube.com/",
+        duration: "10:45",
+      },
+    ];
 
-        // ২. অটোমেটিক লাইভ স্ট্রিম হিস্ট্রি লোডার
-        const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
-        const API_KEY = "YOUR_YOUTUBE_API_KEY"; // <-- এখানে তোমার YouTube Data API Key বসাও
+    function formatCompactNumber(num) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return "--";
+      return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+    }
 
-        function formatDuration(iso) {
-            const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-            if (!m) return "N/A";
-            const h = m[1] ? m[1] + " ঘণ্টা " : "";
-            const min = m[2] ? m[2] + " মিনিট" : "";
-            const s = (!m[1] && !m[2] && m[3]) ? m[3] + " সেকেন্ড" : "";
-            return (h + min + s).trim() || "লাইভ";
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderVideos(videos) {
+      const grid = document.getElementById("videoGrid");
+      grid.innerHTML = videos
+        .map(
+          (v) => `
+          <a class="video-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="thumb">
+              ${v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />` : "TANVIR GAMING VIDEO"}
+              ${v.duration ? `<span class="badge-duration">${escapeHtml(v.duration)}</span>` : ""}
+            </div>
+            <div class="video-body">
+              <div class="video-title">${escapeHtml(v.title)}</div>
+              <div class="video-meta">${escapeHtml(v.date)}</div>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    async function loadYouTubeData() {
+      const statusEl = document.getElementById("ytStatus");
+      const isConfigured =
+        YT_CONFIG.API_KEY &&
+        YT_CONFIG.CHANNEL_ID &&
+        !YT_CONFIG.API_KEY.startsWith("YOUR_") &&
+        !YT_CONFIG.CHANNEL_ID.startsWith("YOUR_");
+
+      if (!isConfigured) {
+        statusEl.style.display = "block";
+        statusEl.innerHTML =
+          "Showing sample cards. Add your YouTube API key and Channel ID inside <strong>YT_CONFIG</strong> to load live stats and videos.";
+        renderVideos(FALLBACK_VIDEOS);
+        return;
+      }
+
+      const channelUrl = `https://www.youtube.com/channel/${YT_CONFIG.CHANNEL_ID}`;
+      document.getElementById("subscribeBtn").href = `${channelUrl}?sub_confirmation=1`;
+      document.getElementById("channelLink").href = channelUrl;
+
+      try {
+        const [statsRes, videosRes] = await Promise.all([
+          fetch(
+            `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${encodeURIComponent(YT_CONFIG.CHANNEL_ID)}&key=${encodeURIComponent(YT_CONFIG.API_KEY)}`
+          ),
+          fetch(
+            `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${encodeURIComponent(YT_CONFIG.CHANNEL_ID)}&maxResults=${YT_CONFIG.MAX_RESULTS}&order=date&type=video&key=${encodeURIComponent(YT_CONFIG.API_KEY)}`
+          ),
+        ]);
+
+        if (!statsRes.ok || !videosRes.ok) {
+          throw new Error("YouTube API request failed. Check your API key and Channel ID.");
         }
 
-        async function loadStreamHistory() {
-            const container = document.getElementById("stream-history-list");
+        const statsJson = await statsRes.json();
+        const videosJson = await videosRes.json();
 
-            if (API_KEY === "YOUR_YOUTUBE_API_KEY" || !API_KEY) {
-                container.innerHTML = `
-                    <div class="history-card">
-                        <div class="history-body">
-                            <div class="history-meta"><span>📅 ডেমো</span><span>⏱️ API Key প্রয়োজন</span></div>
-                            <h3 class="history-title">অটো হিস্ট্রি চালু করতে API Key বসাও</h3>
-                            <p class="history-desc">কোডের ভেতরে YOUR_YOUTUBE_API_KEY জায়গায় তোমার YouTube Data API v3 Key বসালেই তোমার সব পুরনো লাইভের তারিখ, সময় ও বিবরণ অটোমেটিক চলে আসবে।</p>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            try {
-                // শেষ হওয়া লাইভ স্ট্রিমগুলো খুঁজে আনা
-                const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${CHANNEL_ID}&eventType=completed&type=video&order=date&maxResults=6&key=${API_KEY}`;
-                const searchRes = await fetch(searchUrl);
-                const searchData = await searchRes.json();
-
-                if (!searchData.items || searchData.items.length === 0) {
-                    container.innerHTML = `<p style="color:#9ca3af;">এখনো কোনো সম্পন্ন লাইভ স্ট্রিম পাওয়া যায়নি।</p>`;
-                    return;
-                }
-
-                // প্রতিটি ভিডিওর সময়কাল (Duration) আনার জন্য videoIds নেওয়া
-                const videoIds = searchData.items.map(item => item.id.videoId).join(",");
-                const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,snippet&id=${videoIds}&key=${API_KEY}`;
-                const detailsRes = await fetch(detailsUrl);
-                const detailsData = await detailsRes.json();
-
-                container.innerHTML = detailsData.items.map(video => {
-                    const title = video.snippet.title;
-                    const desc = (video.snippet.description || "কোনো বিবরণ দেওয়া নেই।").slice(0, 100) + "...";
-                    const thumb = video.snippet.thumbnails.medium.url;
-                    const date = new Date(video.snippet.publishedAt).toLocaleDateString("bn-BD", {
-                        year: "numeric", month: "short", day: "numeric"
-                    });
-                    const duration = formatDuration(video.contentDetails.duration);
-                    const url = `https://www.youtube.com/watch?v=${video.id}`;
-
-                    return `
-                        <div class="history-card">
-                            <img src="${thumb}" alt="${title}" class="history-thumb">
-                            <div class="history-body">
-                                <div class="history-meta">
-                                    <span>📅 ${date}</span>
-                                    <span>⏱️ ${duration}</span>
-                                </div>
-                                <h3 class="history-title">${title}</h3>
-                                <p class="history-desc">${desc}</p>
-                                <a href="${url}" target="_blank" class="watch-link">ভিডিও দেখুন</a>
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            } catch (err) {
-                container.innerHTML = `<p style="color:#e11d48;">হিস্ট্রি লোড করতে সমস্যা হয়েছে। API Key ঠিক আছে কিনা যাচাই করো।</p>`;
-            }
+        const stats = statsJson.items?.[0]?.statistics;
+        if (stats) {
+          document.getElementById("statSubs").textContent = formatCompactNumber(stats.subscriberCount);
+          document.getElementById("statViews").textContent = formatCompactNumber(stats.viewCount);
+          document.getElementById("statVideos").textContent = formatCompactNumber(stats.videoCount);
         }
 
-        loadStreamHistory();
-    </script>
+        const items = (videosJson.items || []).map((item) => ({
+          title: item.snippet?.title || "Untitled Video",
+          date: item.snippet?.publishedAt ? new Date(item.snippet.publishedAt).toLocaleDateString() : "",
+          thumb: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || "",
+          url: `https://www.youtube.com/watch?v=${item.id?.videoId}`,
+          duration: "",
+        }));
+
+        renderVideos(items.length ? items : FALLBACK_VIDEOS);
+      } catch (err) {
+        statusEl.style.display = "block";
+        statusEl.textContent = err.message || "Could not load YouTube videos.";
+        renderVideos(FALLBACK_VIDEOS);
+      }
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadYouTubeData();
+  </script>
 </body>
 </html>
