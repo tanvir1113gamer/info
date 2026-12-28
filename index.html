@@ -13,7 +13,7 @@
   <meta property="og:title" content="Tanvir Gaming Hub (@tanvir1113)" />
   <meta property="og:description" content="Official gaming portal for Tanvir Gaming — Watch live streams, explore trending games, and browse classic played titles." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.youtube.com/@tanvir1113" />
+  <meta property="og:url" content="https://youtube.com" />
 
   <!-- Google Search & YouTube Algorithm Schema Markup (JSON-LD) -->
   <script type="application/ld+json">
@@ -22,9 +22,9 @@
     "@type": "VideoObject",
     "name": "Tanvir Gaming Live Stream (@tanvir1113)",
     "description": "Live gaming streams and gameplay videos by Tanvir Gaming on YouTube.",
-    "thumbnailUrl": "https://www.youtube.com/s/desktop/28b67e7f/img/favicon_144x144.png",
+    "thumbnailUrl": "https://youtube.com",
     "uploadDate": "2026-12-28T18:00:00+06:00",
-    "embedUrl": "https://www.youtube.com/embed/live_stream?channel=UCcxv2mRK56X5qWJwat_F6ww",
+    "embedUrl": "https://youtube.com",
     "publication": {
       "@type": "BroadcastEvent",
       "isLiveBroadcast": true,
@@ -33,7 +33,7 @@
     "author": {
       "@type": "Person",
       "name": "Tanvir Gaming",
-      "url": "https://www.youtube.com/@tanvir1113"
+      "url": "https://youtube.com"
     }
   }
   </script>
@@ -269,9 +269,7 @@
     }
 
     .stream-layout {
-      display: grid;
-      grid-template-columns: 2.15fr 1fr;
-      gap: 16px;
+      display: block;
     }
 
     .video-container {
@@ -293,58 +291,12 @@
       border: 0;
     }
 
-    /* Official YouTube Live Chat Container */
-    .yt-chat-wrapper {
-      background: #0d1117;
-      border: 1px solid rgba(0, 255, 157, 0.35);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 360px;
-    }
-
-    .yt-chat-header {
-      padding: 10px 14px;
-      background: #161b22;
-      border-bottom: 1px solid rgba(0, 255, 157, 0.25);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--neon-green);
-    }
-
-    .yt-chat-header a {
-      color: #fff;
-      font-size: 0.74rem;
-      text-decoration: none;
-      background: rgba(255, 42, 68, 0.85);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .yt-chat-frame-box {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      min-height: 320px;
-      background: #090d10;
-    }
-
-    .yt-chat-frame-box iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     .local-file-notice {
       padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
       background: rgba(255, 183, 3, 0.12);
-      border-bottom: 1px solid rgba(255, 183, 3, 0.35);
+      border: 1px solid rgba(255, 183, 3, 0.35);
       color: var(--neon-gold);
       font-size: 0.78rem;
       text-align: center;
@@ -770,14 +722,11 @@
     }
 
     @media (max-width: 850px) {
-      .stream-layout, .container {
+      .container {
         grid-template-columns: 1fr;
       }
       nav {
         display: none;
-      }
-      .yt-chat-wrapper {
-        min-height: 400px;
       }
     }
   </style>
@@ -811,7 +760,7 @@
     </div>
   </div>
 
-  <!-- YouTube Live Stream & Official Live Chat Section -->
+  <!-- YouTube Live Stream Section -->
   <section id="live-stream" class="stream-wrapper">
     <div class="stream-box">
       <div class="stream-header">
@@ -823,7 +772,7 @@
             <button class="btn-mode" id="btnLive" onclick="switchPlayer('live')">Live Stream</button>
           </div>
         </div>
-        <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww?sub_confirmation=1" target="_blank" class="btn-red">Subscribe on YouTube</a>
+        <a href="https://youtube.com" target="_blank" class="btn-red">Subscribe on YouTube</a>
       </div>
 
       <div class="local-file-notice" id="localFileNotice">
@@ -840,22 +789,6 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
-        </div>
-
-        <!-- Official YouTube Live Chat Embed -->
-        <div class="yt-chat-wrapper">
-          <div class="yt-chat-header">
-            <span>💬 YOUTUBE LIVE CHAT</span>
-            <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww/live" target="_blank">Open in App ↗</a>
-          </div>
-          <div class="yt-chat-frame-box">
-            <iframe
-              id="ytChatFrame"
-              src=""
-              referrerpolicy="strict-origin-when-cross-origin"
-              title="YouTube Official Live Chat">
-            </iframe>
-          </div>
         </div>
       </div>
     </div>
@@ -899,7 +832,7 @@
     <div class="footer-brand">TANVIR GAMING HUB</div>
     <p style="font-size: 0.85rem; color: var(--text-muted);">Follow & connect with Tanvir Gaming across platforms</p>
     <div class="social-links">
-      <a href="https://www.youtube.com/@tanvir1113" target="_blank" class="social-btn yt">▶ YouTube (@tanvir1113)</a>
+      <a href="https://youtube.com" target="_blank" class="social-btn yt">▶ YouTube (@tanvir1113)</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Facebook link">📘 Facebook Page</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Discord invite link">💬 Discord Server</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Instagram link">📸 Instagram</a>
@@ -926,7 +859,7 @@
       </div>
       <div class="modal-footer">
         <span id="modalGameMeta">Official Gameplay Trailer</span>
-        <a id="modalYtSearchLink" href="https://www.youtube.com" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
+        <a id="modalYtSearchLink" href="https://youtube.com" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
       </div>
     </div>
   </div>
@@ -965,10 +898,6 @@
       }
 
       switchPlayer('uploads');
-
-      const chatFrame = document.getElementById('ytChatFrame');
-      const currentDomain = window.location.hostname || "localhost";
-      chatFrame.src = `https://www.youtube.com/live_chat?channel=${CHANNEL_ID}&embed_domain=${currentDomain}`;
     }
 
     function formatTimeAgo(dateString) {
@@ -991,12 +920,12 @@
 
     async function fetchLastStreamInfo() {
       const displayEl = document.getElementById('lastStreamDisplay');
-      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-      const livePageUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
+      const rssUrl = `https://youtube.com{CHANNEL_ID}`;
+      const livePageUrl = `https://youtube.com{CHANNEL_ID}/live`;
 
       // Check live status automatically
       try {
-        const liveRes = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(livePageUrl));
+        const liveRes = await fetch("https://allorigins.win" + encodeURIComponent(livePageUrl));
         if (liveRes.ok) {
           const liveData = await liveRes.json();
           const html = liveData.contents || "";
@@ -1012,7 +941,7 @@
 
       // Fetch latest stream / video timestamp
       try {
-        const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(rssUrl));
+        const res = await fetch("https://allorigins.win" + encodeURIComponent(rssUrl));
         if (res.ok) {
           const data = await res.json();
           const parser = new DOMParser();
@@ -1051,7 +980,7 @@
         line2 = words.slice(mid).join(" ");
       }
 
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+      const svg = `<svg xmlns="http://w3.org" width="400" height="240" viewBox="0 0 400 240">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${theme.bg1}"/>
@@ -1088,7 +1017,7 @@
       let finalTrendingList = [...curatedTrendingGames];
 
       try {
-        const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent("https://steamspy.com/api.php?request=top100in2weeks"));
+        const res = await fetch("https://allorigins.win" + encodeURIComponent("https://steamspy.com"));
         if (res.ok) {
           const wrapper = await res.json();
           const data = JSON.parse(wrapper.contents);
@@ -1101,7 +1030,7 @@
               genre: `Live Steam Top • ${Number(g.ccu).toLocaleString()} playing`,
               rank: `LIVE #${idx + 1}`,
               trailerId: "",
-              image: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appid}/header.jpg`
+              image: `https://steamstatic.com{g.appid}/header.jpg`
             }));
 
           if (liveTopSteam.length > 0) {
@@ -1151,14 +1080,14 @@
         name: "GTA: San Andreas",
         year: "2004",
         category: "action",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12120/header.jpg",
+        image: "https://steamstatic.com",
         summary: "Carl 'CJ' Johnson returns to Los Santos in the early 1990s after his mother's murder to save his family and take control of the streets across San Andreas."
       },
       {
         name: "Max Payne",
         year: "2001",
         category: "action",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12140/header.jpg",
+        image: "https://steamstatic.com",
         summary: "A neo-noir third-person shooter following former NYPD detective Max Payne as he hunts down those responsible for his family's murder using iconic 'Bullet Time' slow-motion combat."
       },
       {
@@ -1193,7 +1122,7 @@
         name: "GTA: Vice City",
         year: "2002",
         category: "action",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12110/header.jpg",
+        image: "https://steamstatic.com",
         summary: "Set in a neon-soaked 1980s Miami-inspired city, ex-mobster Tommy Vercetti builds a criminal empire after a drug deal goes wrong."
       },
       {
@@ -1207,14 +1136,14 @@
         name: "Metal Slug",
         year: "1996",
         category: "arcade",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/366250/header.jpg",
+        image: "https://steamstatic.com",
         summary: "SNK's fast-paced hand-drawn run-and-gun arcade shooter featuring intense tank combat, heavy weapons, and explosive humor."
       },
       {
         name: "PUBG Mobile",
         year: "2018",
         category: "action",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg",
+        image: "https://steamstatic.com",
         summary: "A tactical battle royale shooter where 100 players parachute onto an island, scavenge gear, and fight to be the last squad standing."
       },
       {
@@ -1228,14 +1157,14 @@
         name: "Once Human",
         year: "2024",
         category: "survival",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/header.jpg",
+        image: "https://steamstatic.com",
         summary: "A supernatural post-apocalyptic open-world survival game where players battle Stardust-mutated monsters and build fortified territories."
       },
       {
         name: "eFootball",
         year: "2021",
         category: "sports",
-        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/header.jpg",
+        image: "https://steamstatic.com",
         summary: "Konami's free-to-play football simulation where players build their Dream Team and compete in real-time online matches."
       }
     ];
@@ -1286,12 +1215,12 @@
       const originParam = getOriginParam();
       titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
       metaEl.textContent = gameMeta;
-      ytLink.href = `https://www.youtube.com/results?search_query=${query}`;
+      ytLink.href = `https://youtube.com{query}`;
 
       if (trailerId) {
-        frame.src = `https://www.youtube.com/embed/${trailerId}?autoplay=1&rel=0${originParam}`;
+        frame.src = `https://youtube.com{trailerId}?autoplay=1&rel=0${originParam}`;
       } else {
-        frame.src = `https://www.youtube.com/embed?listType=search&list=${query}&autoplay=1${originParam}`;
+        frame.src = `https://youtube.com{query}&autoplay=1${originParam}`;
       }
 
       modal.classList.add('active');
@@ -1348,11 +1277,11 @@
       const originParam = getOriginParam();
 
       if (mode === 'live') {
-        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&rel=0${originParam}`;
+        iframe.src = `https://youtube.com{CHANNEL_ID}&autoplay=1&mute=1&rel=0${originParam}`;
         btnLive.classList.add('active');
         btnUploads.classList.remove('active');
       } else {
-        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&rel=0${originParam}`;
+        iframe.src = `https://youtube.com{UPLOADS_PLAYLIST}&rel=0${originParam}`;
         btnUploads.classList.add('active');
         btnLive.classList.remove('active');
       }
