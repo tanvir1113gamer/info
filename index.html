@@ -109,16 +109,16 @@
       color: var(--neon-red);
     }
 
-    /* Status Banner */
+    /* Status Banner (Default Offline until confirmed live) */
     .status-banner {
       text-align: center;
       padding: 28px 20px 10px;
-      background: radial-gradient(circle at top, rgba(0, 255, 157, 0.12), transparent 70%);
+      background: radial-gradient(circle at top, rgba(255, 42, 68, 0.14), transparent 70%);
       transition: background 0.3s ease;
     }
 
-    .status-banner.offline-mode {
-      background: radial-gradient(circle at top, rgba(255, 42, 68, 0.14), transparent 70%);
+    .status-banner.online-mode {
+      background: radial-gradient(circle at top, rgba(0, 255, 157, 0.12), transparent 70%);
     }
 
     .live-badge {
@@ -133,7 +133,7 @@
       transition: all 0.3s ease;
     }
 
-    /* Online State: Green */
+    /* Online State: Green (Only active when actively streaming) */
     .live-badge.online {
       background: rgba(0, 255, 157, 0.16);
       border: 2px solid var(--neon-green);
@@ -171,20 +171,6 @@
       50% { transform: scale(1.35); opacity: 0.6; }
     }
 
-    .last-stream-bar {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(0, 255, 157, 0.08);
-      border: 1px solid rgba(0, 255, 157, 0.35);
-      font-size: 0.84rem;
-      color: var(--neon-green);
-      font-weight: 600;
-    }
-
     /* Stream Section */
     .stream-wrapper {
       max-width: 1140px;
@@ -217,37 +203,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .yt-tag {
-      background: var(--neon-red);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 800;
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-mode {
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--neon-green);
-      background: transparent;
-      color: var(--neon-green);
-      transition: 0.2s;
-    }
-
-    .btn-mode.active, .btn-mode:hover {
-      background: var(--neon-green);
-      color: #000;
     }
 
     .btn-red {
@@ -290,6 +245,62 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    /* Floating Mini-Player when scrolling down */
+    .video-container.mini-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 360px;
+      height: 202px;
+      padding-bottom: 0;
+      z-index: 950;
+      border: 2px solid var(--neon-red);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 42, 68, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .mini-player-close {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 960;
+      background: rgba(9, 13, 16, 0.9);
+      color: #fff;
+      border: 1px solid var(--neon-red);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .video-container.mini-player .mini-player-close {
+      display: block;
+    }
+
+    .stream-placeholder {
+      display: none;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      background: #0d1117;
+      border: 1px dashed rgba(0, 255, 157, 0.35);
+      position: relative;
+    }
+
+    .stream-placeholder-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-green);
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     .local-file-notice {
@@ -729,6 +740,12 @@
       nav {
         display: none;
       }
+      .video-container.mini-player {
+        width: 260px;
+        height: 146px;
+        bottom: 12px;
+        right: 12px;
+      }
     }
   </style>
 </head>
@@ -748,28 +765,22 @@
     </nav>
   </header>
 
-  <!-- Status Banner -->
+  <!-- Status Banner (Defaults to Offline; switches to Online ONLY when live stream is active) -->
   <div class="status-banner" id="statusBanner">
     <div>
-      <div class="live-badge online" id="liveStatusBadge">
+      <div class="live-badge offline" id="liveStatusBadge">
         <span class="dot"></span>
-        <span id="liveStatusText">LIVE: Tanvir online</span>
+        <span id="liveStatusText">LIVE: Tanvir offline</span>
       </div>
     </div>
-    <div class="last-stream-bar" id="lastStreamDisplay"></div>
   </div>
 
-  <!-- YouTube Live Stream Section (Clean Full-Width Player) -->
+  <!-- YouTube Stream Section (Automatic Live Stream when Streaming / Channel Videos when Offline) -->
   <section id="live-stream" class="stream-wrapper">
     <div class="stream-box">
       <div class="stream-header">
         <div class="stream-title">
-          <span class="yt-tag">YOUTUBE</span>
           <span>Tanvir Gaming (@tanvir1113)</span>
-          <div class="mode-switch">
-            <button class="btn-mode active" id="btnLive" onclick="switchPlayer('live', true)">Live Stream</button>
-            <button class="btn-mode" id="btnUploads" onclick="switchPlayer('uploads', true)">Channel Videos</button>
-          </div>
         </div>
         <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww?sub_confirmation=1" target="_blank" class="btn-red">Subscribe on YouTube</a>
       </div>
@@ -778,8 +789,12 @@
         ⚠️ YouTube Error 153 Notice: You opened this file directly from local storage (file://), which blocks HTTP Referrer headers. Deploy to Render or run via a local server (http://localhost) for the player to load properly.
       </div>
 
-      <div class="stream-layout">
-        <div class="video-container">
+      <div class="stream-layout" id="streamLayoutAnchor">
+        <div class="stream-placeholder" id="streamPlaceholder">
+          <div class="stream-placeholder-text">📺 Playing in Mini-Player at bottom-right</div>
+        </div>
+        <div class="video-container" id="mainVideoContainer">
+          <button class="mini-player-close" onclick="dismissMiniPlayer()" title="Minimize back to top">✕</button>
           <iframe
             id="ytPlayerFrame"
             src=""
@@ -867,22 +882,22 @@
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
     const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
     let currentPlatformFilter = "all";
-    let currentPlayerMode = "live";
-    let userManuallySwitched = false;
+    let currentPlayerMode = null;
+    let miniPlayerDismissed = false;
 
     function setLiveStatus(isOnline) {
       const badge = document.getElementById('liveStatusBadge');
       const text = document.getElementById('liveStatusText');
       const banner = document.getElementById('statusBanner');
 
-      if (isOnline) {
+      if (isOnline === true) {
         badge.className = 'live-badge online';
         text.textContent = 'LIVE: Tanvir online';
-        banner.classList.remove('offline-mode');
+        banner.classList.add('online-mode');
       } else {
         badge.className = 'live-badge offline';
         text.textContent = 'LIVE: Tanvir offline';
-        banner.classList.add('offline-mode');
+        banner.classList.remove('online-mode');
       }
     }
 
@@ -893,84 +908,103 @@
       return "";
     }
 
+    function loadPlayer(mode) {
+      if (currentPlayerMode === mode) return;
+      currentPlayerMode = mode;
+
+      const iframe = document.getElementById('ytPlayerFrame');
+      const originParam = getOriginParam();
+
+      if (mode === 'live') {
+        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
+      } else {
+        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
+      }
+    }
+
     function initYouTubeEmbeds() {
       if (window.location.protocol === "file:") {
         document.getElementById('localFileNotice').style.display = 'block';
       }
 
-      // Default directly to Live Stream on page load (muted so browser allows instant autoplay)
-      switchPlayer('live', false);
+      // Default to offline badge and channel uploads until an active live stream is detected
+      setLiveStatus(false);
+      loadPlayer('uploads');
     }
 
-    function formatTimeAgo(dateString) {
-      const past = new Date(dateString);
-      const now = new Date();
-      const diffSeconds = Math.floor((now - past) / 1000);
+    async function fetchHtmlWithFallback(targetUrl) {
+      const proxies = [
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl)
+      ];
 
-      if (isNaN(diffSeconds) || diffSeconds < 0) return "Recently Active";
-      if (diffSeconds < 3600) {
-        const mins = Math.max(1, Math.floor(diffSeconds / 60));
-        return `${mins} minute${mins > 1 ? 's' : ''} ago`;
+      for (const proxyUrl of proxies) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7000);
+          const res = await fetch(proxyUrl, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+          if (res.ok) {
+            const text = await res.text();
+            if (text && text.length > 500) {
+              return text;
+            }
+          }
+        } catch (e) {}
       }
-      if (diffSeconds < 86400) {
-        const hrs = Math.floor(diffSeconds / 3600);
-        return `${hrs} hour${hrs > 1 ? 's' : ''} ago`;
-      }
-      const days = Math.floor(diffSeconds / 86400);
-      return `${days} day${days > 1 ? 's' : ''} ago`;
+      return "";
     }
 
-    async function fetchLastStreamInfo() {
-      const displayEl = document.getElementById('lastStreamDisplay');
-      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-      const livePageUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
+    function detectActiveLiveBroadcast(html) {
+      if (!html) return false;
 
-      // Check live status automatically; if offline, fallback-autoplay channel uploads
-      let isCurrentlyLive = false;
-      try {
-        const liveRes = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(livePageUrl));
-        if (liveRes.ok) {
-          const liveData = await liveRes.json();
-          const html = liveData.contents || "";
-          isCurrentlyLive = html.includes('"isLive":true') || html.includes('"isLiveNow":true');
-        }
-      } catch (e) {
-        isCurrentlyLive = false;
-      }
+      // YouTube embeds canonical /watch?v=VIDEO_ID alongside active live broadcast flags on /live only when actively streaming
+      const hasCanonicalWatch = /<link\s+rel="canonical"\s+href="https:\/\/www\.youtube\.com\/watch\?v=[a-zA-Z0-9_-]{11}"/i.test(html);
+      const hasLiveBroadcastFlag = /"isLiveBroadcast"\s*:\s*true/i.test(html);
+      const hasLiveNowFlag = /"isLiveNow"\s*:\s*true/i.test(html);
+      const hasLiveStreamPlayability = /"isLive"\s*:\s*true/i.test(html) && !/"endTimestamp"/i.test(html);
+      const isWaitingForPremiereOrOffline = /"status"\s*:\s*"LIVE_STREAM_OFFLINE"/i.test(html) || /"isUpcoming"\s*:\s*true/i.test(html);
+
+      if (isWaitingForPremiereOrOffline) return false;
+      return Boolean(hasCanonicalWatch && (hasLiveBroadcastFlag || hasLiveNowFlag || hasLiveStreamPlayability));
+    }
+
+    async function checkLiveStatus() {
+      const livePageUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live?cb=${Date.now()}`;
+      const html = await fetchHtmlWithFallback(livePageUrl);
+      const isCurrentlyLive = detectActiveLiveBroadcast(html);
 
       setLiveStatus(isCurrentlyLive);
+      loadPlayer(isCurrentlyLive ? 'live' : 'uploads');
+    }
 
-      if (!userManuallySwitched) {
-        if (isCurrentlyLive) {
-          if (currentPlayerMode !== 'live') {
-            switchPlayer('live', false);
-          }
-        } else {
-          // Live stream is not active -> automatically play other videos from the channel
-          switchPlayer('uploads', false);
+    // Floating Mini-Player on Scroll
+    function handleMiniPlayerScroll() {
+      const anchor = document.getElementById('streamLayoutAnchor');
+      const videoBox = document.getElementById('mainVideoContainer');
+      const placeholder = document.getElementById('streamPlaceholder');
+      if (!anchor || !videoBox || !placeholder) return;
+
+      const rect = anchor.getBoundingClientRect();
+      if (rect.bottom < 80 && !miniPlayerDismissed) {
+        videoBox.classList.add('mini-player');
+        placeholder.style.display = 'block';
+      } else {
+        videoBox.classList.remove('mini-player');
+        placeholder.style.display = 'none';
+        if (rect.bottom >= 80) {
+          miniPlayerDismissed = false;
         }
       }
-
-      // Fetch latest stream / video timestamp
-      try {
-        const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(rssUrl));
-        if (res.ok) {
-          const data = await res.json();
-          const parser = new DOMParser();
-          const xml = parser.parseFromString(data.contents, "text/xml");
-          const entries = xml.querySelectorAll("entry");
-          if (entries.length > 0) {
-            const latestTitle = entries[0].querySelector("title")?.textContent || "YouTube Stream";
-            const publishedDate = entries[0].querySelector("published")?.textContent;
-            const timeAgo = formatTimeAgo(publishedDate);
-            displayEl.textContent = `🕒 Last Stream / Video: ${timeAgo} ("${latestTitle.slice(0, 42)}${latestTitle.length > 42 ? '...' : ''}")`;
-            displayEl.style.display = 'inline-flex';
-            return;
-          }
-        }
-      } catch (e) {}
-      displayEl.style.display = 'none';
     }
+
+    function dismissMiniPlayer() {
+      miniPlayerDismissed = true;
+      document.getElementById('mainVideoContainer').classList.remove('mini-player');
+      document.getElementById('streamPlaceholder').style.display = 'none';
+    }
+
+    window.addEventListener('scroll', handleMiniPlayerScroll, { passive: true });
 
     const categoryPalette = {
       action: { bg1: "#2b0912", bg2: "#11161c", accent: "#ff2a44", badge: "ACTION" },
@@ -1283,30 +1317,9 @@
       });
     }
 
-    function switchPlayer(mode, isUserClick = false) {
-      if (isUserClick) {
-        userManuallySwitched = true;
-      }
-      currentPlayerMode = mode;
-
-      const iframe = document.getElementById('ytPlayerFrame');
-      const btnLive = document.getElementById('btnLive');
-      const btnUploads = document.getElementById('btnUploads');
-      const originParam = getOriginParam();
-
-      if (mode === 'live') {
-        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
-        btnLive.classList.add('active');
-        btnUploads.classList.remove('active');
-      } else {
-        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
-        btnUploads.classList.add('active');
-        btnLive.classList.remove('active');
-      }
-    }
-
     initYouTubeEmbeds();
-    fetchLastStreamInfo();
+    checkLiveStatus();
+    setInterval(checkLiveStatus, 60000);
     loadLiveTrendingGames();
     renderPlayedGames();
   </script>
