@@ -268,10 +268,9 @@
       background: var(--neon-red);
     }
 
+    /* Full-width single column stream layout */
     .stream-layout {
-      display: grid;
-      grid-template-columns: 2.15fr 1fr;
-      gap: 16px;
+      display: block;
     }
 
     .video-container {
@@ -293,58 +292,95 @@
       border: 0;
     }
 
-    /* Official YouTube Live Chat Container */
-    .yt-chat-wrapper {
-      background: #0d1117;
-      border: 1px solid rgba(0, 255, 157, 0.35);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 360px;
-    }
-
-    .yt-chat-header {
-      padding: 10px 14px;
-      background: #161b22;
-      border-bottom: 1px solid rgba(0, 255, 157, 0.25);
+    /* Custom Unmute / Watch on YouTube Banner over Player */
+    .player-overlay-banner {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 15;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(9, 13, 16, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.5);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .overlay-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--neon-green);
+      color: var(--text-light);
     }
 
-    .yt-chat-header a {
+    .overlay-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-unmute {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--neon-green);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-unmute:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.6);
+    }
+
+    .btn-yt-watch {
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--neon-red);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-decoration: none;
-      background: rgba(255, 42, 68, 0.85);
-      padding: 2px 8px;
-      border-radius: 4px;
+      transition: opacity 0.2s;
     }
 
-    .yt-chat-frame-box {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      min-height: 320px;
-      background: #090d10;
+    .btn-yt-watch:hover {
+      opacity: 0.9;
     }
 
-    .yt-chat-frame-box iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .btn-overlay-dismiss {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-overlay-dismiss:hover {
+      color: #fff;
+      border-color: #fff;
     }
 
     .local-file-notice {
       padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
       background: rgba(255, 183, 3, 0.12);
-      border-bottom: 1px solid rgba(255, 183, 3, 0.35);
+      border: 1px solid rgba(255, 183, 3, 0.35);
       color: var(--neon-gold);
       font-size: 0.78rem;
       text-align: center;
@@ -770,14 +806,18 @@
     }
 
     @media (max-width: 850px) {
-      .stream-layout, .container {
+      .container {
         grid-template-columns: 1fr;
       }
       nav {
         display: none;
       }
-      .yt-chat-wrapper {
-        min-height: 400px;
+      .player-overlay-banner {
+        position: static;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
       }
     }
   </style>
@@ -811,7 +851,7 @@
     </div>
   </div>
 
-  <!-- YouTube Live Stream & Official Live Chat Section -->
+  <!-- YouTube Live Stream Section (Chatbox Removed, Full-Width Player) -->
   <section id="live-stream" class="stream-wrapper">
     <div class="stream-box">
       <div class="stream-header">
@@ -819,8 +859,8 @@
           <span class="yt-tag">YOUTUBE</span>
           <span>Tanvir Gaming (@tanvir1113)</span>
           <div class="mode-switch">
-            <button class="btn-mode active" id="btnUploads" onclick="switchPlayer('uploads')">Latest Uploads</button>
-            <button class="btn-mode" id="btnLive" onclick="switchPlayer('live')">Live Stream</button>
+            <button class="btn-mode active" id="btnLive" onclick="switchPlayer('live', true)">Live Stream</button>
+            <button class="btn-mode" id="btnUploads" onclick="switchPlayer('uploads', true)">Channel Videos</button>
           </div>
         </div>
         <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww?sub_confirmation=1" target="_blank" class="btn-red">Subscribe on YouTube</a>
@@ -832,6 +872,19 @@
 
       <div class="stream-layout">
         <div class="video-container">
+          <!-- Custom Unmute / Watch on YouTube Banner -->
+          <div class="player-overlay-banner" id="playerOverlayBanner">
+            <div class="overlay-info">
+              <span id="overlayStatusIcon">🔇</span>
+              <span id="overlayStatusText">Autoplaying muted — click Unmute for sound</span>
+            </div>
+            <div class="overlay-actions">
+              <button class="btn-unmute" id="btnUnmutePlayer" onclick="unmuteCurrentStream()">🔊 Unmute Stream</button>
+              <a class="btn-yt-watch" id="btnWatchOnYt" href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww/live" target="_blank">▶ Watch on YouTube</a>
+              <button class="btn-overlay-dismiss" onclick="dismissOverlayBanner()" title="Hide banner">✕</button>
+            </div>
+          </div>
+
           <iframe
             id="ytPlayerFrame"
             src=""
@@ -840,22 +893,6 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
-        </div>
-
-        <!-- Official YouTube Live Chat Embed -->
-        <div class="yt-chat-wrapper">
-          <div class="yt-chat-header">
-            <span>💬 YOUTUBE LIVE CHAT</span>
-            <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww/live" target="_blank">Open in App ↗</a>
-          </div>
-          <div class="yt-chat-frame-box">
-            <iframe
-              id="ytChatFrame"
-              src=""
-              referrerpolicy="strict-origin-when-cross-origin"
-              title="YouTube Official Live Chat">
-            </iframe>
-          </div>
         </div>
       </div>
     </div>
@@ -935,6 +972,9 @@
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
     const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
     let currentPlatformFilter = "all";
+    let currentPlayerMode = "live";
+    let isPlayerMuted = true;
+    let userManuallySwitched = false;
 
     function setLiveStatus(isOnline) {
       const badge = document.getElementById('liveStatusBadge');
@@ -959,16 +999,57 @@
       return "";
     }
 
+    function updateOverlayBanner() {
+      const banner = document.getElementById('playerOverlayBanner');
+      const statusIcon = document.getElementById('overlayStatusIcon');
+      const statusText = document.getElementById('overlayStatusText');
+      const unmuteBtn = document.getElementById('btnUnmutePlayer');
+      const watchLink = document.getElementById('btnWatchOnYt');
+
+      if (!banner) return;
+
+      if (currentPlayerMode === 'live') {
+        watchLink.href = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
+        watchLink.textContent = "▶ Watch Live on YouTube";
+      } else {
+        watchLink.href = `https://www.youtube.com/channel/${CHANNEL_ID}/videos`;
+        watchLink.textContent = "▶ Open Channel on YouTube";
+      }
+
+      if (isPlayerMuted) {
+        statusIcon.textContent = "🔇";
+        statusText.textContent = currentPlayerMode === 'live'
+          ? "Live stream autoplaying muted — click Unmute for audio"
+          : "Channel videos autoplaying muted — click Unmute for audio";
+        unmuteBtn.style.display = "inline-block";
+      } else {
+        statusIcon.textContent = "🔊";
+        statusText.textContent = currentPlayerMode === 'live'
+          ? "Live stream playing with sound"
+          : "Channel videos playing with sound";
+        unmuteBtn.style.display = "none";
+      }
+    }
+
+    function unmuteCurrentStream() {
+      isPlayerMuted = false;
+      const banner = document.getElementById('playerOverlayBanner');
+      if (banner) banner.style.display = 'flex';
+      switchPlayer(currentPlayerMode, false);
+    }
+
+    function dismissOverlayBanner() {
+      const banner = document.getElementById('playerOverlayBanner');
+      if (banner) banner.style.display = 'none';
+    }
+
     function initYouTubeEmbeds() {
       if (window.location.protocol === "file:") {
         document.getElementById('localFileNotice').style.display = 'block';
       }
 
-      switchPlayer('uploads');
-
-      const chatFrame = document.getElementById('ytChatFrame');
-      const currentDomain = window.location.hostname || "localhost";
-      chatFrame.src = `https://www.youtube.com/live_chat?channel=${CHANNEL_ID}&embed_domain=${currentDomain}`;
+      // Default directly to Live Stream on page load (muted so browser allows instant autoplay)
+      switchPlayer('live', false);
     }
 
     function formatTimeAgo(dateString) {
@@ -994,20 +1075,30 @@
       const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
       const livePageUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
 
-      // Check live status automatically
+      // Check live status automatically; if offline, fallback-autoplay channel uploads
+      let isCurrentlyLive = false;
       try {
         const liveRes = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(livePageUrl));
         if (liveRes.ok) {
           const liveData = await liveRes.json();
           const html = liveData.contents || "";
-          const isCurrentlyLive = html.includes('"isLive":true') || html.includes('"isLiveNow":true');
-          setLiveStatus(isCurrentlyLive);
-          if (isCurrentlyLive) {
-            switchPlayer('live');
-          }
+          isCurrentlyLive = html.includes('"isLive":true') || html.includes('"isLiveNow":true');
         }
       } catch (e) {
-        setLiveStatus(false);
+        isCurrentlyLive = false;
+      }
+
+      setLiveStatus(isCurrentlyLive);
+
+      if (!userManuallySwitched) {
+        if (isCurrentlyLive) {
+          if (currentPlayerMode !== 'live') {
+            switchPlayer('live', false);
+          }
+        } else {
+          // Live stream is not active -> automatically play other videos from the channel
+          switchPlayer('uploads', false);
+        }
       }
 
       // Fetch latest stream / video timestamp
@@ -1341,21 +1432,29 @@
       });
     }
 
-    function switchPlayer(mode) {
+    function switchPlayer(mode, isUserClick = false) {
+      if (isUserClick) {
+        userManuallySwitched = true;
+      }
+      currentPlayerMode = mode;
+
       const iframe = document.getElementById('ytPlayerFrame');
       const btnLive = document.getElementById('btnLive');
       const btnUploads = document.getElementById('btnUploads');
       const originParam = getOriginParam();
+      const muteParam = isPlayerMuted ? "&mute=1" : "&mute=0";
 
       if (mode === 'live') {
-        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&rel=0${originParam}`;
+        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=1${muteParam}&playsinline=1&rel=0${originParam}`;
         btnLive.classList.add('active');
         btnUploads.classList.remove('active');
       } else {
-        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&rel=0${originParam}`;
+        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&autoplay=1${muteParam}&playsinline=1&rel=0${originParam}`;
         btnUploads.classList.add('active');
         btnLive.classList.remove('active');
       }
+
+      updateOverlayBanner();
     }
 
     initYouTubeEmbeds();
