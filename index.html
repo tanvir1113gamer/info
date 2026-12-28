@@ -3,13 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanvir Gaming Hub</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Tanvir Gaming Hub | Official Live Stream & Game Archive</title>
+  <meta name="description" content="Watch Tanvir Gaming (@tanvir1113) YouTube live streams, latest uploads, trending 2026 PC & mobile games, and classic retro game archives." />
+  <meta name="keywords" content="Tanvir Gaming, tanvir1113, YouTube Gaming Live, Bangladesh Gaming, GTA San Andreas, Max Payne, Cadillacs and Dinosaurs, Trending Games" />
+  <meta name="author" content="Tanvir Gaming" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:title" content="Tanvir Gaming Hub (@tanvir1113)" />
+  <meta property="og:description" content="Official gaming portal for Tanvir Gaming — Watch live streams, explore trending games, and browse classic played titles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.youtube.com/@tanvir1113" />
+
+  <!-- Google Search & YouTube Algorithm Schema Markup (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Tanvir Gaming Live Stream (@tanvir1113)",
+    "description": "Live gaming streams and gameplay videos by Tanvir Gaming on YouTube.",
+    "thumbnailUrl": "https://www.youtube.com/s/desktop/28b67e7f/img/favicon_144x144.png",
+    "uploadDate": "2026-12-28T18:00:00+06:00",
+    "embedUrl": "https://www.youtube.com/embed/live_stream?channel=UCcxv2mRK56X5qWJwat_F6ww",
+    "publication": {
+      "@type": "BroadcastEvent",
+      "isLiveBroadcast": true,
+      "startDate": "2026-12-28T18:00:00+06:00"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Tanvir Gaming",
+      "url": "https://www.youtube.com/@tanvir1113"
+    }
+  }
+  </script>
+
   <style>
     :root {
       --bg-dark: #090d10;
       --card-bg: #11161c;
       --neon-red: #ff2a44;
       --neon-green: #00ff9d;
+      --neon-gold: #ffb703;
       --text-light: #e6edf3;
       --text-muted: #8b949e;
     }
@@ -21,13 +56,16 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-dark);
       color: var(--text-light);
       line-height: 1.5;
     }
 
-    /* Navbar */
     header {
       display: flex;
       justify-content: space-between;
@@ -38,6 +76,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      backdrop-filter: blur(8px);
     }
 
     .brand {
@@ -63,69 +102,68 @@
       margin: 0 12px;
       font-size: 0.9rem;
       font-weight: 600;
+      transition: color 0.2s;
     }
 
-    nav a.active {
+    nav a:hover, nav a.active {
       color: var(--neon-red);
     }
 
-    /* Hero Section */
-    .hero {
+    /* Status & Last Stream Tracker Banner */
+    .status-banner {
       text-align: center;
-      padding: 60px 20px;
-      background: radial-gradient(circle at center, rgba(255, 42, 68, 0.12), rgba(0, 255, 157, 0.05) 45%, var(--bg-dark) 80%);
-      border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+      padding: 28px 20px 10px;
+      background: radial-gradient(circle at top, rgba(0, 255, 157, 0.12), transparent 70%);
+      transition: background 0.3s ease;
     }
 
-    /* Live Status Badge ABOVE TG Logo */
-    .status-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+    .status-banner.offline-mode {
+      background: radial-gradient(circle at top, rgba(255, 42, 68, 0.14), transparent 70%);
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 24px;
+      padding: 8px 24px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: 0.5px;
       transition: all 0.3s ease;
     }
 
+    /* Online State: Green */
     .live-badge.online {
-      background: rgba(255, 42, 68, 0.2);
-      border: 2px solid var(--neon-red);
-      color: #ffffff;
-      box-shadow: 0 0 20px rgba(255, 42, 68, 0.65);
+      background: rgba(0, 255, 157, 0.16);
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      box-shadow: 0 0 20px rgba(0, 255, 157, 0.55);
     }
 
-    .live-badge.offline {
-      background: rgba(139, 148, 158, 0.18);
-      border: 2px solid #8b949e;
-      color: #d0d7de;
-      box-shadow: 0 0 12px rgba(139, 148, 158, 0.3);
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
+    .live-badge.online .dot {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-    }
-
-    .online .dot {
-      background-color: var(--neon-red);
-      box-shadow: 0 0 10px var(--neon-red);
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
       animation: pulse 1.2s infinite;
     }
 
-    .offline .dot {
-      background-color: #8b949e;
+    /* Offline State: Red */
+    .live-badge.offline {
+      background: rgba(255, 42, 68, 0.18);
+      border: 2px solid var(--neon-red);
+      color: var(--neon-red);
+      box-shadow: 0 0 20px rgba(255, 42, 68, 0.55);
+    }
+
+    .live-badge.offline .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--neon-red);
+      box-shadow: 0 0 8px var(--neon-red);
     }
 
     @keyframes pulse {
@@ -133,94 +171,236 @@
       50% { transform: scale(1.35); opacity: 0.6; }
     }
 
-    .stream-time {
-      font-size: 0.88rem;
+    .last-stream-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      font-size: 0.84rem;
       color: var(--neon-green);
       font-weight: 600;
     }
 
-    .toggle-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--text-muted);
-      padding: 4px 12px;
+    /* Stream Section */
+    .stream-wrapper {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .stream-box {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-red);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(255, 42, 68, 0.25);
+    }
+
+    .stream-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stream-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .yt-tag {
+      background: var(--neon-red);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mode {
+      padding: 6px 12px;
       border-radius: 6px;
       font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
+      border: 1px solid var(--neon-green);
+      background: transparent;
+      color: var(--neon-green);
       transition: 0.2s;
     }
 
-    .toggle-btn:hover {
-      color: #fff;
-      border-color: var(--neon-green);
-    }
-
-    /* Central TG Logo */
-    .tg-logo {
-      font-size: 5.5rem;
-      font-weight: 900;
-      color: var(--neon-red);
-      text-shadow: 0 0 25px rgba(255, 42, 68, 0.8), 0 0 50px rgba(255, 42, 68, 0.4);
-      line-height: 1;
-      margin: 10px 0;
-      letter-spacing: -2px;
-    }
-
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-top: 8px;
-      letter-spacing: 2px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .hero-buttons {
-      margin-top: 24px;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .btn-red, .btn-green {
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 2px solid;
-      background: transparent;
-      color: #fff;
-      transition: 0.25s;
+    .btn-mode.active, .btn-mode:hover {
+      background: var(--neon-green);
+      color: #000;
     }
 
     .btn-red {
-      border-color: var(--neon-red);
-      box-shadow: 0 0 12px rgba(255, 42, 68, 0.35);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--neon-red);
+      background: transparent;
+      color: #fff;
+      transition: 0.25s;
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: inline-block;
     }
 
     .btn-red:hover {
       background: var(--neon-red);
     }
 
-    .btn-green {
-      border-color: var(--neon-green);
-      box-shadow: 0 0 12px rgba(0, 255, 157, 0.35);
+    .stream-layout {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 16px;
     }
 
-    .btn-green:hover {
-      background: var(--neon-green);
-      color: #000;
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #000;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Official YouTube Live Chat Container */
+    .yt-chat-wrapper {
+      background: #0d1117;
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .yt-chat-header {
+      padding: 10px 14px;
+      background: #161b22;
+      border-bottom: 1px solid rgba(0, 255, 157, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--neon-green);
+    }
+
+    .yt-chat-header a {
+      color: #fff;
+      font-size: 0.74rem;
+      text-decoration: none;
+      background: rgba(255, 42, 68, 0.85);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .yt-chat-frame-box {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 320px;
+      background: #090d10;
+    }
+
+    .yt-chat-frame-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .local-file-notice {
+      padding: 12px;
+      background: rgba(255, 183, 3, 0.12);
+      border-bottom: 1px solid rgba(255, 183, 3, 0.35);
+      color: var(--neon-gold);
+      font-size: 0.78rem;
+      text-align: center;
+      display: none;
+    }
+
+    /* Search Bar */
+    .search-bar-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 255, 157, 0.45);
+      border-radius: 12px;
+      padding: 10px 16px;
+      gap: 10px;
+      box-shadow: 0 0 16px rgba(0, 255, 157, 0.12);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .search-clear {
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear:hover {
+      border-color: var(--neon-red);
+      color: #fff;
     }
 
     /* Main Content Grid */
     .container {
-      max-width: 1100px;
-      margin: 40px auto;
+      max-width: 1140px;
+      margin: 22px auto 40px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1.6fr 1.4fr;
       gap: 24px;
     }
 
@@ -231,11 +411,29 @@
       padding: 20px;
     }
 
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .panel h2 {
-      font-size: 1.2rem;
-      margin-bottom: 16px;
+      font-size: 1.15rem;
       color: #fff;
       letter-spacing: 1px;
+    }
+
+    .live-feed-pill {
+      font-size: 0.72rem;
+      color: var(--neon-gold);
+      background: rgba(255, 183, 3, 0.12);
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .filters {
@@ -251,8 +449,9 @@
       border: 1px solid var(--neon-green);
       background: transparent;
       color: var(--neon-green);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     .filter-btn.active {
@@ -263,45 +462,322 @@
 
     .game-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
       gap: 14px;
     }
 
     .game-card {
       background: #171d24;
       border: 1px solid rgba(255, 42, 68, 0.3);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: 10px;
+      overflow: hidden;
       text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-green);
+      box-shadow: 0 4px 15px rgba(0, 255, 157, 0.2);
+    }
+
+    .trend-rank {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(9, 13, 16, 0.88);
+      color: var(--neon-gold);
+      border: 1px solid var(--neon-gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .trailer-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 42, 68, 0.92);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .game-cover {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      background: #0d1117;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .game-card-body {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .game-card-body strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .game-card-body small {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+
+    /* Played Games Accordion List */
+    .played-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .played-list {
+      max-height: 580px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .played-item {
       background: #171d24;
+      border: 1px solid rgba(0, 255, 157, 0.18);
       border-left: 3px solid var(--neon-green);
       padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .played-item:hover {
+      background: #1c242d;
+      border-color: var(--neon-green);
+    }
+
+    .played-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .played-thumb {
+      width: 52px;
+      height: 52px;
       border-radius: 6px;
-      margin-bottom: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      background: #0d1117;
     }
 
-    .progress-bar {
-      height: 6px;
-      background: #2b323b;
-      border-radius: 4px;
-      margin-top: 6px;
+    .played-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .played-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .played-meta strong {
+      color: #fff;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .progress-fill {
-      height: 100%;
+    .year-badge {
+      background: rgba(0, 255, 157, 0.15);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .played-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3px;
+    }
+
+    .played-summary {
+      display: none;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      font-size: 0.82rem;
+      color: #cfd8e3;
+      line-height: 1.45;
+    }
+
+    .played-item.open .played-summary {
+      display: block;
+    }
+
+    .played-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.2s;
+      color: var(--neon-green);
+      font-size: 0.75rem;
+    }
+
+    /* Footer with Social Media Links */
+    footer {
+      background: #06090c;
+      border-top: 1px solid rgba(255, 42, 68, 0.35);
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .social-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: #11161c;
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      transition: 0.25s;
+    }
+
+    .social-btn:hover {
       background: var(--neon-green);
+      color: #000;
+      box-shadow: 0 0 14px rgba(0, 255, 157, 0.45);
     }
 
-    @media (max-width: 768px) {
-      .container {
+    .social-btn.yt {
+      border-color: var(--neon-red);
+    }
+
+    .social-btn.yt:hover {
+      background: var(--neon-red);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 42, 68, 0.55);
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Modal Popup for Gameplay Trailer */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-red);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 780px;
+      padding: 20px;
+      box-shadow: 0 0 35px rgba(255, 42, 68, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .modal-close {
+      background: var(--neon-red);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 850px) {
+      .stream-layout, .container {
         grid-template-columns: 1fr;
       }
       nav {
         display: none;
+      }
+      .yt-chat-wrapper {
+        min-height: 400px;
       }
     }
   </style>
@@ -315,101 +791,577 @@
     </div>
     <nav>
       <a href="#" class="active">HOME</a>
-      <a href="#">LIBRARY</a>
-      <a href="#">PLAYED</a>
-      <a href="#">TOP 10</a>
-      <a href="#">DEVLOG</a>
+      <a href="#live-stream">LIVE STREAM</a>
+      <a href="#trending">TRENDING GAMES</a>
+      <a href="#played">PLAYED GAMES</a>
+      <a href="#socials">SOCIALS</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <!-- Status Badge directly above the central TG logo -->
-    <div class="status-container">
-      <div id="liveBadge" class="live-badge online">
+  <!-- Status & Last Stream Count Banner (100% English) -->
+  <div class="status-banner" id="statusBanner">
+    <div>
+      <div class="live-badge online" id="liveStatusBadge">
         <span class="dot"></span>
-        <span id="statusText">তানভীর অনলাইন (LIVE NOW)</span>
+        <span id="liveStatusText">LIVE: Tanvir online</span>
       </div>
-      <div id="streamTime" class="stream-time">YouTube Live • Started 18 mins ago</div>
-      <button class="toggle-btn" onclick="toggleStatus()">Switch Preview (Online / Offline)</button>
     </div>
+    <div class="last-stream-bar" id="lastStreamDisplay">
+      🕒 Last Stream / Activity: Checking YouTube feed...
+    </div>
+  </div>
 
-    <div class="tg-logo">TG</div>
-    <h1>TANVIR GAMING HUB</h1>
-    <p>Your Ultimate Gaming Experience</p>
+  <!-- YouTube Live Stream & Official Live Chat Section -->
+  <section id="live-stream" class="stream-wrapper">
+    <div class="stream-box">
+      <div class="stream-header">
+        <div class="stream-title">
+          <span class="yt-tag">YOUTUBE</span>
+          <span>Tanvir Gaming (@tanvir1113)</span>
+          <div class="mode-switch">
+            <button class="btn-mode active" id="btnUploads" onclick="switchPlayer('uploads')">Latest Uploads</button>
+            <button class="btn-mode" id="btnLive" onclick="switchPlayer('live')">Live Stream</button>
+          </div>
+        </div>
+        <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww?sub_confirmation=1" target="_blank" class="btn-red">Subscribe on YouTube</a>
+      </div>
 
-    <div class="hero-buttons">
-      <button class="btn-red">EXPLORE LIBRARY</button>
-      <button class="btn-green">VIEW DEVLOG</button>
+      <div class="local-file-notice" id="localFileNotice">
+        ⚠️ YouTube Error 153 Notice: You opened this file directly from local storage (file://), which blocks HTTP Referrer headers. Deploy to Render or run via a local server (http://localhost) for the player to load properly.
+      </div>
+
+      <div class="stream-layout">
+        <div class="video-container">
+          <iframe
+            id="ytPlayerFrame"
+            src=""
+            title="Tanvir Gaming YouTube Player"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Official YouTube Live Chat Embed -->
+        <div class="yt-chat-wrapper">
+          <div class="yt-chat-header">
+            <span>💬 YOUTUBE LIVE CHAT</span>
+            <a href="https://www.youtube.com/channel/UCcxv2mRK56X5qWJwat_F6ww/live" target="_blank">Open in App ↗</a>
+          </div>
+          <div class="yt-chat-frame-box">
+            <iframe
+              id="ytChatFrame"
+              src=""
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="YouTube Official Live Chat">
+            </iframe>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <main class="container">
+  <!-- Global Search Bar -->
+  <div class="search-bar-wrapper">
+    <div class="search-box">
+      <span style="color: var(--neon-green); font-weight: 800;">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search trending games or my played games (e.g. GTA, Max Payne, Mario, VCop2)..." oninput="handleSearch()" />
+      <button class="search-clear" id="clearSearchBtn" onclick="clearSearch()">Clear</button>
+    </div>
+  </div>
+
+  <!-- Main Content: Trending Games & Played Games -->
+  <main id="trending" class="container">
     <section class="panel">
-      <h2>INTERACTIVE GAME LIBRARY</h2>
+      <div class="panel-header">
+        <h2>🔥 TRENDING GAMES (LIVE)</h2>
+        <span class="live-feed-pill" id="syncStatus">Syncing Live Charts...</span>
+      </div>
       <div class="filters">
-        <button class="filter-btn active" onclick="filterGames('all', this)">ALL</button>
-        <button class="filter-btn" onclick="filterGames('action', this)">ACTION</button>
-        <button class="filter-btn" onclick="filterGames('survival', this)">SURVIVAL</button>
-        <button class="filter-btn" onclick="filterGames('sports', this)">SPORTS</button>
+        <button class="filter-btn active" onclick="filterTrending('all', this)">ALL TRENDING</button>
+        <button class="filter-btn" onclick="filterTrending('pc', this)">PC / CONSOLE</button>
+        <button class="filter-btn" onclick="filterTrending('mobile', this)">MOBILE</button>
       </div>
-      <div class="game-grid" id="gameGrid">
-        <div class="game-card" data-category="survival"><strong>Once Human</strong><br><small>Survival</small></div>
-        <div class="game-card" data-category="sports"><strong>eFootball 2026</strong><br><small>Sports</small></div>
-        <div class="game-card" data-category="action"><strong>PUBG Mobile</strong><br><small>Action</small></div>
-        <div class="game-card" data-category="action"><strong>Genshin Impact</strong><br><small>Action RPG</small></div>
-        <div class="game-card" data-category="survival"><strong>Dhaka Zombie 3D</strong><br><small>Devlog</small></div>
-      </div>
+      <div class="game-grid" id="trendingGrid"></div>
     </section>
 
-    <aside class="panel">
-      <h2>MY PLAYED GAMES</h2>
-      <div class="played-item">
-        <div style="display:flex; justify-content:space-between;"><strong>Once Human</strong><span>85%</span></div>
-        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+    <aside id="played" class="panel">
+      <div class="panel-header">
+        <h2>🎮 MY PLAYED GAMES</h2>
       </div>
-      <div class="played-item">
-        <div style="display:flex; justify-content:space-between;"><strong>eFootball 2026</strong><span>95%</span></div>
-        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
-      </div>
-      <div class="played-item">
-        <div style="display:flex; justify-content:space-between;"><strong>PUBG Mobile</strong><span>70%</span></div>
-        <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
-      </div>
+      <div class="played-hint">Click any game below to read a short summary & release year</div>
+      <div class="played-list" id="playedList"></div>
     </aside>
   </main>
 
-  <script>
-    let isOnline = true;
+  <!-- Social Media Footer -->
+  <footer id="socials">
+    <div class="footer-brand">TANVIR GAMING HUB</div>
+    <p style="font-size: 0.85rem; color: var(--text-muted);">Follow & connect with Tanvir Gaming across platforms</p>
+    <div class="social-links">
+      <a href="https://www.youtube.com/@tanvir1113" target="_blank" class="social-btn yt">▶ YouTube (@tanvir1113)</a>
+      <a href="#" target="_blank" class="social-btn" title="Replace # with your Facebook link">📘 Facebook Page</a>
+      <a href="#" target="_blank" class="social-btn" title="Replace # with your Discord invite link">💬 Discord Server</a>
+      <a href="#" target="_blank" class="social-btn" title="Replace # with your Instagram link">📸 Instagram</a>
+    </div>
+    <div class="copyright">© 2026 Tanvir Gaming. All rights reserved.</div>
+  </footer>
 
-    function toggleStatus() {
-      isOnline = !isOnline;
-      const badge = document.getElementById('liveBadge');
-      const text = document.getElementById('statusText');
-      const time = document.getElementById('streamTime');
+  <!-- Gameplay Trailer Modal Popup -->
+  <div class="modal-overlay" id="trailerModal" onclick="if(event.target === this) closeTrailerModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalGameTitle">🎬 Gameplay Trailer Preview</h3>
+        <button class="modal-close" onclick="closeTrailerModal()">✕ Close</button>
+      </div>
+      <div class="video-container">
+        <iframe
+          id="trailerFrame"
+          src=""
+          title="Gameplay Trailer"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="modal-footer">
+        <span id="modalGameMeta">Official Gameplay Trailer</span>
+        <a id="modalYtSearchLink" href="https://www.youtube.com" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
+    const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
+    let currentPlatformFilter = "all";
+
+    function setLiveStatus(isOnline) {
+      const badge = document.getElementById('liveStatusBadge');
+      const text = document.getElementById('liveStatusText');
+      const banner = document.getElementById('statusBanner');
 
       if (isOnline) {
         badge.className = 'live-badge online';
-        text.textContent = 'তানভীর অনলাইন (LIVE NOW)';
-        time.textContent = 'YouTube Live • Started 18 mins ago';
+        text.textContent = 'LIVE: Tanvir online';
+        banner.classList.remove('offline-mode');
       } else {
         badge.className = 'live-badge offline';
-        text.textContent = 'তানভীর অফলাইন';
-        time.textContent = 'Last live on YouTube • 2 hours ago';
+        text.textContent = 'LIVE: Tanvir offline';
+        banner.classList.add('offline-mode');
       }
     }
 
-    function filterGames(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function getOriginParam() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return "&origin=" + encodeURIComponent(window.location.origin);
+      }
+      return "";
+    }
 
-      document.querySelectorAll('.game-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+    function initYouTubeEmbeds() {
+      if (window.location.protocol === "file:") {
+        document.getElementById('localFileNotice').style.display = 'block';
+      }
+
+      switchPlayer('uploads');
+
+      const chatFrame = document.getElementById('ytChatFrame');
+      const currentDomain = window.location.hostname || "localhost";
+      chatFrame.src = `https://www.youtube.com/live_chat?channel=${CHANNEL_ID}&embed_domain=${currentDomain}`;
+    }
+
+    function formatTimeAgo(dateString) {
+      const past = new Date(dateString);
+      const now = new Date();
+      const diffSeconds = Math.floor((now - past) / 1000);
+
+      if (isNaN(diffSeconds) || diffSeconds < 0) return "Recently Active";
+      if (diffSeconds < 3600) {
+        const mins = Math.max(1, Math.floor(diffSeconds / 60));
+        return `${mins} minute${mins > 1 ? 's' : ''} ago`;
+      }
+      if (diffSeconds < 86400) {
+        const hrs = Math.floor(diffSeconds / 3600);
+        return `${hrs} hour${hrs > 1 ? 's' : ''} ago`;
+      }
+      const days = Math.floor(diffSeconds / 86400);
+      return `${days} day${days > 1 ? 's' : ''} ago`;
+    }
+
+    async function fetchLastStreamInfo() {
+      const displayEl = document.getElementById('lastStreamDisplay');
+      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+      const livePageUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
+
+      // Check live status automatically
+      try {
+        const liveRes = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(livePageUrl));
+        if (liveRes.ok) {
+          const liveData = await liveRes.json();
+          const html = liveData.contents || "";
+          const isCurrentlyLive = html.includes('"isLive":true') || html.includes('"isLiveNow":true');
+          setLiveStatus(isCurrentlyLive);
+          if (isCurrentlyLive) {
+            switchPlayer('live');
+          }
         }
+      } catch (e) {
+        setLiveStatus(false);
+      }
+
+      // Fetch latest stream / video timestamp
+      try {
+        const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(rssUrl));
+        if (res.ok) {
+          const data = await res.json();
+          const parser = new DOMParser();
+          const xml = parser.parseFromString(data.contents, "text/xml");
+          const entries = xml.querySelectorAll("entry");
+          if (entries.length > 0) {
+            const latestTitle = entries[0].querySelector("title")?.textContent || "YouTube Stream";
+            const publishedDate = entries[0].querySelector("published")?.textContent;
+            const timeAgo = formatTimeAgo(publishedDate);
+            displayEl.textContent = `🕒 Last Stream / Video: ${timeAgo} ("${latestTitle.slice(0, 42)}${latestTitle.length > 42 ? '...' : ''}")`;
+            return;
+          }
+        }
+      } catch (e) {}
+      displayEl.textContent = "🕒 Channel Active • @tanvir1113 (YouTube Live & Gaming)";
+    }
+
+    const categoryPalette = {
+      action: { bg1: "#2b0912", bg2: "#11161c", accent: "#ff2a44", badge: "ACTION" },
+      arcade: { bg1: "#241907", bg2: "#11161c", accent: "#ffb703", badge: "ARCADE" },
+      sports: { bg1: "#06261a", bg2: "#11161c", accent: "#00ff9d", badge: "SPORTS" },
+      survival: { bg1: "#0c1f2c", bg2: "#11161c", accent: "#38bdf8", badge: "SURVIVAL" },
+      pc: { bg1: "#1f0c2e", bg2: "#11161c", accent: "#c084fc", badge: "PC / CONSOLE" },
+      mobile: { bg1: "#072621", bg2: "#11161c", accent: "#00ff9d", badge: "MOBILE" }
+    };
+
+    function createGameCover(title, category, yearText = "") {
+      const theme = categoryPalette[category] || categoryPalette.action;
+      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const words = safeTitle.split(" ");
+      let line1 = safeTitle;
+      let line2 = "";
+      if (safeTitle.length > 16 && words.length > 1) {
+        const mid = Math.ceil(words.length / 2);
+        line1 = words.slice(0, mid).join(" ");
+        line2 = words.slice(mid).join(" ");
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${theme.bg1}"/>
+            <stop offset="100%" stop-color="${theme.bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#g)"/>
+        <circle cx="350" cy="40" r="70" fill="${theme.accent}" fill-opacity="0.12"/>
+        <circle cx="40" cy="210" r="60" fill="${theme.accent}" fill-opacity="0.10"/>
+        <rect x="18" y="18" width="96" height="24" rx="12" fill="${theme.accent}" fill-opacity="0.2" stroke="${theme.accent}" stroke-width="1.5"/>
+        <text x="66" y="34" font-family="Segoe UI, sans-serif" font-size="10" font-weight="800" fill="${theme.accent}" text-anchor="middle">${theme.badge}</text>
+        ${yearText ? `<text x="378" y="34" font-family="Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#e6edf3" text-anchor="end">${yearText}</text>` : ''}
+        <text x="200" y="${line2 ? '115' : '128'}" font-family="Segoe UI, sans-serif" font-size="23" font-weight="900" fill="#ffffff" text-anchor="middle">${line1}</text>
+        ${line2 ? `<text x="200" y="146" font-family="Segoe UI, sans-serif" font-size="21" font-weight="900" fill="#ffffff" text-anchor="middle">${line2}</text>` : ''}
+        <text x="200" y="212" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8b949e" text-anchor="middle">TANVIR GAMING HUB</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const curatedTrendingGames = [
+      { name: "Grand Theft Auto VI", platform: "pc", genre: "Open World Action • 2026", rank: "#1", trailerId: "QdBZY2fkU-0", image: "" },
+      { name: "Resident Evil Requiem", platform: "pc", genre: "Survival Horror • 2026", rank: "#2", trailerId: "", image: "" },
+      { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "", image: "" },
+      { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "", image: "" },
+      { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "", image: "" },
+      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "", image: "" },
+      { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "", image: "" },
+      { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "", image: "" }
+    ];
+
+    async function loadLiveTrendingGames() {
+      const grid = document.getElementById('trendingGrid');
+      const statusPill = document.getElementById('syncStatus');
+      let finalTrendingList = [...curatedTrendingGames];
+
+      try {
+        const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent("https://steamspy.com/api.php?request=top100in2weeks"));
+        if (res.ok) {
+          const wrapper = await res.json();
+          const data = JSON.parse(wrapper.contents);
+          const liveTopSteam = Object.values(data)
+            .sort((a, b) => b.ccu - a.ccu)
+            .slice(0, 6)
+            .map((g, idx) => ({
+              name: g.name,
+              platform: "pc",
+              genre: `Live Steam Top • ${Number(g.ccu).toLocaleString()} playing`,
+              rank: `LIVE #${idx + 1}`,
+              trailerId: "",
+              image: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appid}/header.jpg`
+            }));
+
+          if (liveTopSteam.length > 0) {
+            finalTrendingList = [
+              ...liveTopSteam,
+              ...curatedTrendingGames.filter(g => g.platform === "mobile")
+            ];
+            statusPill.textContent = "● Auto-Updated Live";
+          } else {
+            statusPill.textContent = "● 2026 Trending Chart";
+          }
+        } else {
+          statusPill.textContent = "● 2026 Trending Chart";
+        }
+      } catch (err) {
+        statusPill.textContent = "● 2026 Trending Chart";
+      }
+
+      grid.innerHTML = '';
+      finalTrendingList.forEach(game => {
+        const fallback = createGameCover(game.name, game.platform, "TRENDING");
+        const imgSrc = game.image || fallback;
+
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.dataset.platform = game.platform;
+        card.dataset.name = game.name.toLowerCase();
+        card.onclick = () => openTrailerModal(game.name, game.genre, game.trailerId);
+
+        card.innerHTML = `
+          <span class="trend-rank">${game.rank}</span>
+          <span class="trailer-badge">▶ TRAILER</span>
+          <img class="game-cover" src="${imgSrc}" alt="${game.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+          <div class="game-card-body">
+            <strong>${game.name}</strong>
+            <small>${game.genre}</small>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      applyAllFilters();
+    }
+
+    const myPlayedGames = [
+      {
+        name: "GTA: San Andreas",
+        year: "2004",
+        category: "action",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12120/header.jpg",
+        summary: "Carl 'CJ' Johnson returns to Los Santos in the early 1990s after his mother's murder to save his family and take control of the streets across San Andreas."
+      },
+      {
+        name: "Max Payne",
+        year: "2001",
+        category: "action",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12140/header.jpg",
+        summary: "A neo-noir third-person shooter following former NYPD detective Max Payne as he hunts down those responsible for his family's murder using iconic 'Bullet Time' slow-motion combat."
+      },
+      {
+        name: "Virtua Cop 2 (VCop2)",
+        year: "1995",
+        category: "arcade",
+        image: "",
+        summary: "Sega's classic arcade light-gun rail shooter where Virtua City detectives Rage, Smarty, and Janet battle criminal syndicates across high-speed chases and bank heists."
+      },
+      {
+        name: "Cadillacs and Dinosaurs",
+        year: "1993",
+        category: "arcade",
+        image: "",
+        summary: "Capcom's legendary arcade beat 'em up (popularly known as Mustapha) set in a post-apocalyptic 26th century where heroes fight poachers alongside living dinosaurs."
+      },
+      {
+        name: "Captain Commando",
+        year: "1991",
+        category: "arcade",
+        image: "",
+        summary: "A futuristic Capcom arcade beat 'em up set in Metro City in 2026, where Captain Commando and his super-powered team battle genetically engineered super-criminals."
+      },
+      {
+        name: "Super Mario Bros",
+        year: "1985",
+        category: "arcade",
+        image: "",
+        summary: "Nintendo's timeless side-scrolling platformer where Mario journeys through the Mushroom Kingdom to defeat Bowser and rescue Princess Toadstool."
+      },
+      {
+        name: "GTA: Vice City",
+        year: "2002",
+        category: "action",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12110/header.jpg",
+        summary: "Set in a neon-soaked 1980s Miami-inspired city, ex-mobster Tommy Vercetti builds a criminal empire after a drug deal goes wrong."
+      },
+      {
+        name: "Contra",
+        year: "1987",
+        category: "arcade",
+        image: "",
+        summary: "Konami's classic run-and-gun action shooter where commandos Bill Rizer and Lance Bean fight off the alien Red Falcon Organization."
+      },
+      {
+        name: "Metal Slug",
+        year: "1996",
+        category: "arcade",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/366250/header.jpg",
+        summary: "SNK's fast-paced hand-drawn run-and-gun arcade shooter featuring intense tank combat, heavy weapons, and explosive humor."
+      },
+      {
+        name: "PUBG Mobile",
+        year: "2018",
+        category: "action",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg",
+        summary: "A tactical battle royale shooter where 100 players parachute onto an island, scavenge gear, and fight to be the last squad standing."
+      },
+      {
+        name: "8 Ball Pool",
+        year: "2010",
+        category: "sports",
+        image: "",
+        summary: "Miniclip's competitive multiplayer billiards game featuring 1-on-1 matches, global tournaments, and precision cue control."
+      },
+      {
+        name: "Once Human",
+        year: "2024",
+        category: "survival",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/header.jpg",
+        summary: "A supernatural post-apocalyptic open-world survival game where players battle Stardust-mutated monsters and build fortified territories."
+      },
+      {
+        name: "eFootball",
+        year: "2021",
+        category: "sports",
+        image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/header.jpg",
+        summary: "Konami's free-to-play football simulation where players build their Dream Team and compete in real-time online matches."
+      }
+    ];
+
+    function renderPlayedGames() {
+      const playedList = document.getElementById('playedList');
+      playedList.innerHTML = '';
+
+      myPlayedGames.forEach(game => {
+        const fallback = createGameCover(game.name, game.category, game.year);
+        const imgSrc = game.image ? game.image : fallback;
+
+        const item = document.createElement('div');
+        item.className = 'played-item';
+        item.dataset.name = game.name.toLowerCase();
+        item.onclick = function() {
+          this.classList.toggle('open');
+        };
+
+        item.innerHTML = `
+          <div class="played-top">
+            <img class="played-thumb" src="${imgSrc}" alt="${game.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+            <div class="played-info">
+              <div class="played-meta">
+                <strong>${game.name}</strong>
+                <span class="year-badge">${game.year}</span>
+              </div>
+              <div class="played-tag">
+                <span>${game.category.toUpperCase()}</span>
+                <span>Summary <span class="chevron">▼</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="played-summary">${game.summary}</div>
+        `;
+        playedList.appendChild(item);
       });
     }
+
+    function openTrailerModal(gameName, gameMeta, trailerId) {
+      const modal = document.getElementById('trailerModal');
+      const titleEl = document.getElementById('modalGameTitle');
+      const metaEl = document.getElementById('modalGameMeta');
+      const frame = document.getElementById('trailerFrame');
+      const ytLink = document.getElementById('modalYtSearchLink');
+
+      const query = encodeURIComponent(gameName + " official gameplay trailer");
+      const originParam = getOriginParam();
+      titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
+      metaEl.textContent = gameMeta;
+      ytLink.href = `https://www.youtube.com/results?search_query=${query}`;
+
+      if (trailerId) {
+        frame.src = `https://www.youtube.com/embed/${trailerId}?autoplay=1&rel=0${originParam}`;
+      } else {
+        frame.src = `https://www.youtube.com/embed?listType=search&list=${query}&autoplay=1${originParam}`;
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeTrailerModal() {
+      const modal = document.getElementById('trailerModal');
+      const frame = document.getElementById('trailerFrame');
+      frame.src = "";
+      modal.classList.remove('active');
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('globalSearch').value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+      applyAllFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('clearSearchBtn').style.display = 'none';
+      applyAllFilters();
+    }
+
+    function filterTrending(platform, btn) {
+      currentPlatformFilter = platform;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyAllFilters();
+    }
+
+    function applyAllFilters() {
+      const query = document.getElementById('globalSearch').value.trim().toLowerCase();
+
+      const trendingCards = document.querySelectorAll('#trendingGrid .game-card');
+      trendingCards.forEach(card => {
+        const matchesPlatform = currentPlatformFilter === 'all' || card.dataset.platform === currentPlatformFilter;
+        const matchesQuery = !query || card.dataset.name.includes(query);
+        card.style.display = (matchesPlatform && matchesQuery) ? 'flex' : 'none';
+      });
+
+      const playedItems = document.querySelectorAll('#playedList .played-item');
+      playedItems.forEach(item => {
+        const matchesQuery = !query || item.dataset.name.includes(query);
+        item.style.display = matchesQuery ? 'block' : 'none';
+      });
+    }
+
+    function switchPlayer(mode) {
+      const iframe = document.getElementById('ytPlayerFrame');
+      const btnLive = document.getElementById('btnLive');
+      const btnUploads = document.getElementById('btnUploads');
+      const originParam = getOriginParam();
+
+      if (mode === 'live') {
+        iframe.src = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&rel=0${originParam}`;
+        btnLive.classList.add('active');
+        btnUploads.classList.remove('active');
+      } else {
+        iframe.src = `https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&rel=0${originParam}`;
+        btnUploads.classList.add('active');
+        btnLive.classList.remove('active');
+      }
+    }
+
+    initYouTubeEmbeds();
+    fetchLastStreamInfo();
+    loadLiveTrendingGames();
+    renderPlayedGames();
   </script>
 </body>
 </html>
