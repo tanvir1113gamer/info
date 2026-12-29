@@ -880,6 +880,7 @@
 
   <script>
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
+    const CHANNEL_HANDLE = "@tanvir1113";
     const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
     let currentPlatformFilter = "all";
     let currentPlayerMode = null;
@@ -927,7 +928,7 @@
         document.getElementById('localFileNotice').style.display = 'block';
       }
 
-      // Default to offline badge and channel uploads until an active live stream is detected
+      // Default to offline badge and channel uploads until an active live stream is confirmed
       setLiveStatus(false);
       loadPlayer('uploads');
     }
@@ -947,7 +948,7 @@
           clearTimeout(timer);
           if (res.ok) {
             const text = await res.text();
-            if (text && text.length > 300) {
+            if (text && text.length > 500 && text.includes(CHANNEL_ID)) {
               return text;
             }
           }
@@ -965,7 +966,7 @@
         /"isUpcoming"\s*:\s*true/i.test(html);
       if (isOfflineOrUpcoming) return false;
 
-      // Check multiple active YouTube live indicators
+      // Check YouTube live indicators present on active live pages
       const hasLiveNowBadge = /"BADGE_STYLE_TYPE_LIVE_NOW"/i.test(html);
       const hasLiveThumbnail = /hqdefault_live\.jpg|maxresdefault_live\.jpg/i.test(html);
       const hasLiveFlag =
@@ -980,9 +981,9 @@
 
     async function checkLiveStatus() {
       const urlsToCheck = [
-        `https://youtube.com{Date.now()}`,
+        `https://youtube.com{CHANNEL_HANDLE}/live?cb=${Date.now()}`,
         `https://youtube.com{CHANNEL_ID}/live?cb=${Date.now()}`,
-        `https://youtube.com{Date.now()}`
+        `https://youtube.com{CHANNEL_HANDLE}/streams?cb=${Date.now()}`
       ];
 
       let isCurrentlyLive = false;
