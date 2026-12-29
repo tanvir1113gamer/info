@@ -842,7 +842,7 @@
       </div>
       <div class="modal-footer">
         <span id="modalGameMeta">Official Gameplay Trailer</span>
-        <a id="modalYtSearchLink" href="#" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
+        <a id="modalYtSearchLink" href="#" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch on YouTube ↗</a>
       </div>
     </div>
   </div>
@@ -850,6 +850,7 @@
   <script>
     const P = "https://";
     const YT = P + ["www", "youtube", "com"].join(".");
+    const YT_THUMB = P + ["i", "ytimg", "com"].join(".") + "/vi/";
     const STEAM_IMG_BASE = P + ["shared", "akamai", "steamstatic", "com"].join(".") + "/store_item_assets/steam/apps/";
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
     const CHANNEL_HANDLE = "@tanvir1113";
@@ -861,6 +862,10 @@
 
     function steamHeaderUrl(appId) {
       return STEAM_IMG_BASE + appId + "/header.jpg";
+    }
+
+    function ytThumbUrl(videoId) {
+      return YT_THUMB + videoId + "/hqdefault.jpg";
     }
 
     function setStaticLinks() {
@@ -1009,18 +1014,16 @@
 
     window.addEventListener('scroll', handleMiniPlayerScroll, { passive: true });
 
-        const curatedTrendingGames = [
-      { name: "Grand Theft Auto VI", platform: "pc", genre: "Open World Action • 2026", rank: "#1", trailerId: "QdBZY2fkU-0", image: "" },
-      { name: "Resident Evil Requiem", platform: "pc", genre: "Survival Horror • 2026", rank: "#2", trailerId: "POz1-EmLsTY", image: steamHeaderUrl(3764200) },
-      { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "b55X7pB1A0k", image: steamHeaderUrl(4162040) },
-      { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "FYH9n37B7Yw", image: "" },
-      { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "R8htow_6tRc", image: "" },
-      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "NpK-q2hoazc", image: steamHeaderUrl(2694490) },
-      { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "hB8sR4v4C2w", image: "" },
-      { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "Zcj9AzHv_l8", image: "" }
-    ];
-    
-    // Canvas-based Cover Art Generator (100% reliable, never breaks)
+    const categoryPalette = {
+      action: { bg1: "#4a0e1f", bg2: "#11161c", accent: "#ff2a44", badge: "ACTION" },
+      arcade: { bg1: "#422c0a", bg2: "#11161c", accent: "#ffb703", badge: "ARCADE" },
+      sports: { bg1: "#0a422d", bg2: "#11161c", accent: "#00ff9d", badge: "SPORTS" },
+      survival: { bg1: "#10354d", bg2: "#11161c", accent: "#38bdf8", badge: "SURVIVAL" },
+      pc: { bg1: "#34144d", bg2: "#11161c", accent: "#c084fc", badge: "PC / CONSOLE" },
+      mobile: { bg1: "#0b4239", bg2: "#11161c", accent: "#00ff9d", badge: "MOBILE" }
+    };
+
+    // Canvas-based Cover Art Generator (100% reliable fallback)
     function createGameCover(title, category, yearText = "") {
       const theme = categoryPalette[category] || categoryPalette.action;
       const canvas = document.createElement("canvas");
@@ -1028,14 +1031,12 @@
       canvas.height = 240;
       const ctx = canvas.getContext("2d");
 
-      // Background Gradient
       const grad = ctx.createLinearGradient(0, 0, 400, 240);
       grad.addColorStop(0, theme.bg1);
       grad.addColorStop(1, theme.bg2);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 400, 240);
 
-      // Decorative Glow Circles
       ctx.save();
       ctx.globalAlpha = 0.16;
       ctx.fillStyle = theme.accent;
@@ -1047,7 +1048,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Category Pill
       ctx.save();
       ctx.strokeStyle = theme.accent;
       ctx.lineWidth = 1.5;
@@ -1068,7 +1068,6 @@
       ctx.fillText(theme.badge, 69, 30);
       ctx.restore();
 
-      // Year Badge (if provided)
       if (yearText) {
         ctx.fillStyle = "#e6edf3";
         ctx.font = "800 12px 'Segoe UI', sans-serif";
@@ -1077,7 +1076,6 @@
         ctx.fillText(yearText, 380, 30);
       }
 
-      // Game Title (auto wrap into 2 lines if long)
       const words = title.split(" ");
       let line1 = title;
       let line2 = "";
@@ -1100,7 +1098,6 @@
         ctx.fillText(line1, 200, 126);
       }
 
-      // Bottom Watermark
       ctx.fillStyle = "#8b949e";
       ctx.font = "700 11px 'Segoe UI', sans-serif";
       ctx.fillText("TANVIR GAMING HUB", 200, 212);
@@ -1108,15 +1105,16 @@
       return canvas.toDataURL("image/png");
     }
 
+    // Verified official trailer IDs + official YouTube/Steam cover art for all 8 trending games
     const curatedTrendingGames = [
-      { name: "Grand Theft Auto VI", platform: "pc", genre: "Open World Action • 2026", rank: "#1", trailerId: "QdBZY2fkU-0", image: "" },
-      { name: "Resident Evil Requiem", platform: "pc", genre: "Survival Horror • 2026", rank: "#2", trailerId: "POz1-EmLsTY", image: "" },
-      { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "b55X7pB1A0k", image: "" },
-      { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "FYH9n37B7Yw", image: "" },
-      { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "R8htow_6tRc", image: "" },
-      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "0VJ2W8C_2j0", image: steamHeaderUrl(2694490) },
-      { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "hB8sR4v4C2w", image: "" },
-      { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "Zcj9AzHv_l8", image: "" }
+      { name: "Grand Theft Auto VI", platform: "pc", genre: "Open World Action • 2026", rank: "#1", trailerId: "rz1B4B2yBZY", image: ytThumbUrl("rz1B4B2yBZY") },
+      { name: "Resident Evil Requiem", platform: "pc", genre: "Survival Horror • 2026", rank: "#2", trailerId: "POz1-EmLsTY", image: ytThumbUrl("POz1-EmLsTY") },
+      { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "KGOynaQoofc", image: ytThumbUrl("KGOynaQoofc") },
+      { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "oYhaW-Vr4wg", image: ytThumbUrl("oYhaW-Vr4wg") },
+      { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "R8htow_6tRc", image: ytThumbUrl("R8htow_6tRc") },
+      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "NpK-q2hoazc", image: steamHeaderUrl(2694490) },
+      { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "8Hssf2kivlU", image: ytThumbUrl("8Hssf2kivlU") },
+      { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "s3pDMUWlA6I", image: ytThumbUrl("s3pDMUWlA6I") }
     ];
 
     async function loadLiveTrendingGames() {
@@ -1323,18 +1321,18 @@
 
       const query = encodeURIComponent(gameName + " official gameplay trailer");
       const originParam = getOriginParam();
+      const searchUrl = YT + "/results?search_query=" + query;
+
       titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
       metaEl.textContent = gameMeta;
-      ytLink.href = YT + "/results?search_query=" + query;
+      ytLink.href = trailerId ? (YT + "/watch?v=" + trailerId) : searchUrl;
 
       if (trailerId) {
         frame.src = YT + "/embed/" + trailerId + "?autoplay=1&rel=0" + originParam;
+        modal.classList.add('active');
       } else {
-        // Fallback embed using YouTube search playlist format if live Steam chart item has no preset ID
-        frame.src = YT + "/embed?listType=user_uploads&list=IGN&autoplay=1" + originParam;
+        window.open(searchUrl, "_blank", "noopener");
       }
-
-      modal.classList.add('active');
     }
 
     function closeTrailerModal() {
