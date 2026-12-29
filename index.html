@@ -9,11 +9,6 @@
   <meta name="keywords" content="Tanvir Gaming, tanvir1113, YouTube Gaming Live, Bangladesh Gaming, GTA San Andreas, Max Payne, Cadillacs and Dinosaurs, Trending Games" />
   <meta name="author" content="Tanvir Gaming" />
 
-  <!-- Open Graph / Social Meta Tags -->
-  <meta property="og:title" content="Tanvir Gaming Hub (@tanvir1113)" />
-  <meta property="og:description" content="Official gaming portal for Tanvir Gaming — Watch live streams, explore trending games, and browse classic played titles." />
-  <meta property="og:type" content="website" />
-
   <style>
     :root {
       --bg-dark: #090d10;
@@ -85,7 +80,7 @@
       color: var(--neon-red);
     }
 
-    /* Status Banner (Default Offline until confirmed live) */
+    /* Status Banner */
     .status-banner {
       text-align: center;
       padding: 28px 20px 10px;
@@ -109,7 +104,6 @@
       transition: all 0.3s ease;
     }
 
-    /* Online State: Green (Only active when actively streaming) */
     .live-badge.online {
       background: rgba(0, 255, 157, 0.16);
       border: 2px solid var(--neon-green);
@@ -126,7 +120,6 @@
       animation: pulse 1.2s infinite;
     }
 
-    /* Offline State: Red */
     .live-badge.offline {
       background: rgba(255, 42, 68, 0.18);
       border: 2px solid var(--neon-red);
@@ -199,7 +192,6 @@
       background: var(--neon-red);
     }
 
-    /* Full-width single column stream layout */
     .stream-layout {
       display: block;
     }
@@ -223,7 +215,6 @@
       border: 0;
     }
 
-    /* Floating Mini-Player when scrolling down */
     .video-container.mini-player {
       position: fixed;
       bottom: 20px;
@@ -458,6 +449,7 @@
       object-fit: cover;
       background: #0d1117;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
     }
 
     .game-card-body {
@@ -523,6 +515,7 @@
       flex-shrink: 0;
       border: 1px solid rgba(0, 255, 157, 0.4);
       background: #0d1117;
+      display: block;
     }
 
     .played-info {
@@ -589,7 +582,7 @@
       font-size: 0.75rem;
     }
 
-    /* Footer with Social Media Links */
+    /* Footer */
     footer {
       background: #06090c;
       border-top: 1px solid rgba(255, 42, 68, 0.35);
@@ -648,7 +641,7 @@
       margin-top: 10px;
     }
 
-    /* Modal Popup for Gameplay Trailer */
+    /* Modal */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -741,7 +734,7 @@
     </nav>
   </header>
 
-  <!-- Status Banner (Defaults to Offline; switches to Online ONLY when live stream is active) -->
+  <!-- Status Banner -->
   <div class="status-banner" id="statusBanner">
     <div>
       <div class="live-badge offline" id="liveStatusBadge">
@@ -751,7 +744,7 @@
     </div>
   </div>
 
-  <!-- YouTube Stream Section (Automatic Live Stream when Streaming / Channel Videos when Offline) -->
+  <!-- YouTube Stream Section -->
   <section id="live-stream" class="stream-wrapper">
     <div class="stream-box">
       <div class="stream-header">
@@ -855,9 +848,9 @@
   </div>
 
   <script>
-    const PROTO = "https://";
-    const YT_HOST = PROTO + "youtube.com";
-    const STEAM_CDN = PROTO + "steamstatic.com";
+    const P = "https://";
+    const YT = P + ["www", "youtube", "com"].join(".");
+    const STEAM_IMG_BASE = P + ["shared", "akamai", "steamstatic", "com"].join(".") + "/store_item_assets/steam/apps/";
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
     const CHANNEL_HANDLE = "@tanvir1113";
     const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
@@ -867,12 +860,12 @@
     let miniPlayerDismissed = false;
 
     function steamHeaderUrl(appId) {
-      return STEAM_CDN + appId + "/header.jpg";
+      return STEAM_IMG_BASE + appId + "/header.jpg";
     }
 
     function setStaticLinks() {
-      document.getElementById('subChannelBtn').href = YT_HOST + "/channel/" + CHANNEL_ID + "?sub_confirmation=1";
-      document.getElementById('footerYtLink').href = YT_HOST + "/" + CHANNEL_HANDLE;
+      document.getElementById('subChannelBtn').href = YT + "/channel/" + CHANNEL_ID + "?sub_confirmation=1";
+      document.getElementById('footerYtLink').href = YT + "/" + CHANNEL_HANDLE;
     }
 
     function setLiveStatus(isOnline) {
@@ -906,9 +899,9 @@
       const originParam = getOriginParam();
 
       if (mode === 'live') {
-        iframe.src = YT_HOST + "/embed/live_stream?channel=" + CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
+        iframe.src = YT + "/embed/live_stream?channel=" + CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
       } else {
-        iframe.src = YT_HOST + "/embed/videoseries?list=" + UPLOADS_PLAYLIST + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
+        iframe.src = YT + "/embed/videoseries?list=" + UPLOADS_PLAYLIST + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
       }
     }
 
@@ -924,9 +917,9 @@
 
     async function fetchTextWithFallback(targetUrl) {
       const proxies = [
-        PROTO + "api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
-        PROTO + "corsproxy.io/?" + encodeURIComponent(targetUrl),
-        PROTO + "codetabs.com" + encodeURIComponent(targetUrl)
+        P + ["api", "allorigins", "win"].join(".") + "/raw?url=" + encodeURIComponent(targetUrl),
+        P + ["corsproxy", "io"].join(".") + "/?" + encodeURIComponent(targetUrl),
+        P + ["api", "codetabs", "com"].join(".") + "/v1/proxy?quest=" + encodeURIComponent(targetUrl)
       ];
 
       for (const proxyUrl of proxies) {
@@ -969,9 +962,9 @@
     async function checkLiveStatus() {
       const cb = Date.now();
       const urlsToCheck = [
-        YT_HOST + "/" + CHANNEL_HANDLE + "/live?cb=" + cb,
-        YT_HOST + "/channel/" + CHANNEL_ID + "/live?cb=" + cb,
-        YT_HOST + "/" + CHANNEL_HANDLE + "/streams?cb=" + cb
+        YT + "/" + CHANNEL_HANDLE + "/live?cb=" + cb,
+        YT + "/channel/" + CHANNEL_ID + "/live?cb=" + cb,
+        YT + "/" + CHANNEL_HANDLE + "/streams?cb=" + cb
       ];
 
       let isCurrentlyLive = false;
@@ -1017,12 +1010,12 @@
     window.addEventListener('scroll', handleMiniPlayerScroll, { passive: true });
 
     const categoryPalette = {
-      action: { bg1: "#2b0912", bg2: "#11161c", accent: "#ff2a44", badge: "ACTION" },
-      arcade: { bg1: "#241907", bg2: "#11161c", accent: "#ffb703", badge: "ARCADE" },
-      sports: { bg1: "#06261a", bg2: "#11161c", accent: "#00ff9d", badge: "SPORTS" },
-      survival: { bg1: "#0c1f2c", bg2: "#11161c", accent: "#38bdf8", badge: "SURVIVAL" },
-      pc: { bg1: "#1f0c2e", bg2: "#11161c", accent: "#c084fc", badge: "PC / CONSOLE" },
-      mobile: { bg1: "#072621", bg2: "#11161c", accent: "#00ff9d", badge: "MOBILE" }
+      action: { bg1: "#3a0b18", bg2: "#11161c", accent: "#ff2a44", badge: "ACTION" },
+      arcade: { bg1: "#332208", bg2: "#11161c", accent: "#ffb703", badge: "ARCADE" },
+      sports: { bg1: "#083323", bg2: "#11161c", accent: "#00ff9d", badge: "SPORTS" },
+      survival: { bg1: "#0d2a3d", bg2: "#11161c", accent: "#38bdf8", badge: "SURVIVAL" },
+      pc: { bg1: "#29103d", bg2: "#11161c", accent: "#c084fc", badge: "PC / CONSOLE" },
+      mobile: { bg1: "#09332c", bg2: "#11161c", accent: "#00ff9d", badge: "MOBILE" }
     };
 
     function createGameCover(title, category, yearText = "") {
@@ -1037,8 +1030,8 @@
         line2 = words.slice(mid).join(" ");
       }
 
-      const svgNs = "http://w3.org";
-      const svg = `<svg xmlns="${svgNs}" width="400" height="240" viewBox="0 0 400 240">
+      const ns = "http://" + ["www", "w3", "org"].join(".") + "/2000/svg";
+      const svg = `<svg xmlns="${ns}" width="400" height="240" viewBox="0 0 400 240">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${theme.bg1}"/>
@@ -1046,9 +1039,9 @@
           </linearGradient>
         </defs>
         <rect width="400" height="240" fill="url(#g)"/>
-        <circle cx="350" cy="40" r="70" fill="${theme.accent}" fill-opacity="0.12"/>
-        <circle cx="40" cy="210" r="60" fill="${theme.accent}" fill-opacity="0.10"/>
-        <rect x="18" y="18" width="96" height="24" rx="12" fill="${theme.accent}" fill-opacity="0.2" stroke="${theme.accent}" stroke-width="1.5"/>
+        <circle cx="350" cy="40" r="75" fill="${theme.accent}" fill-opacity="0.16"/>
+        <circle cx="40" cy="210" r="65" fill="${theme.accent}" fill-opacity="0.14"/>
+        <rect x="18" y="18" width="96" height="24" rx="12" fill="${theme.accent}" fill-opacity="0.22" stroke="${theme.accent}" stroke-width="1.5"/>
         <text x="66" y="34" font-family="Segoe UI, sans-serif" font-size="10" font-weight="800" fill="${theme.accent}" text-anchor="middle">${theme.badge}</text>
         ${yearText ? `<text x="378" y="34" font-family="Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#e6edf3" text-anchor="end">${yearText}</text>` : ''}
         <text x="200" y="${line2 ? '115' : '128'}" font-family="Segoe UI, sans-serif" font-size="23" font-weight="900" fill="#ffffff" text-anchor="middle">${line1}</text>
@@ -1075,8 +1068,8 @@
       let finalTrendingList = [...curatedTrendingGames];
 
       try {
-        const steamApi = PROTO + "steamspy.com";
-        const proxyUrl = PROTO + "api.allorigins.win/get?url=" + encodeURIComponent(steamApi);
+        const steamApi = P + ["steamspy", "com"].join(".") + "/api.php?request=top100in2weeks";
+        const proxyUrl = P + ["api", "allorigins", "win"].join(".") + "/get?url=" + encodeURIComponent(steamApi);
         const res = await fetch(proxyUrl);
         if (res.ok) {
           const wrapper = await res.json();
@@ -1275,12 +1268,12 @@
       const originParam = getOriginParam();
       titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
       metaEl.textContent = gameMeta;
-      ytLink.href = YT_HOST + "/results?search_query=" + query;
+      ytLink.href = YT + "/results?search_query=" + query;
 
       if (trailerId) {
-        frame.src = YT_HOST + "/embed/" + trailerId + "?autoplay=1&rel=0" + originParam;
+        frame.src = YT + "/embed/" + trailerId + "?autoplay=1&rel=0" + originParam;
       } else {
-        frame.src = YT_HOST + "/embed?listType=search&list=" + query + "&autoplay=1" + originParam;
+        frame.src = YT + "/embed?listType=search&list=" + query + "&autoplay=1" + originParam;
       }
 
       modal.classList.add('active');
