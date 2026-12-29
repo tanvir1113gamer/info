@@ -13,30 +13,6 @@
   <meta property="og:title" content="Tanvir Gaming Hub (@tanvir1113)" />
   <meta property="og:description" content="Official gaming portal for Tanvir Gaming — Watch live streams, explore trending games, and browse classic played titles." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://youtube.com" />
-
-  <!-- Google Search & YouTube Algorithm Schema Markup (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Tanvir Gaming Live Stream (@tanvir1113)",
-    "description": "Live gaming streams and gameplay videos by Tanvir Gaming on YouTube.",
-    "thumbnailUrl": "https://youtube.com",
-    "uploadDate": "2026-12-28T18:00:00+06:00",
-    "embedUrl": "https://youtube.com",
-    "publication": {
-      "@type": "BroadcastEvent",
-      "isLiveBroadcast": true,
-      "startDate": "2026-12-28T18:00:00+06:00"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Tanvir Gaming",
-      "url": "https://youtube.com"
-    }
-  }
-  </script>
 
   <style>
     :root {
@@ -782,7 +758,7 @@
         <div class="stream-title">
           <span>Tanvir Gaming (@tanvir1113)</span>
         </div>
-        <a href="https://youtube.com" target="_blank" class="btn-red">Subscribe on YouTube</a>
+        <a id="subChannelBtn" href="#" target="_blank" class="btn-red">Subscribe on YouTube</a>
       </div>
 
       <div class="local-file-notice" id="localFileNotice">
@@ -846,7 +822,7 @@
     <div class="footer-brand">TANVIR GAMING HUB</div>
     <p style="font-size: 0.85rem; color: var(--text-muted);">Follow & connect with Tanvir Gaming across platforms</p>
     <div class="social-links">
-      <a href="https://youtube.com" target="_blank" class="social-btn yt">▶ YouTube (@tanvir1113)</a>
+      <a id="footerYtLink" href="#" target="_blank" class="social-btn yt">▶ YouTube (@tanvir1113)</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Facebook link">📘 Facebook Page</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Discord invite link">💬 Discord Server</a>
       <a href="#" target="_blank" class="social-btn" title="Replace # with your Instagram link">📸 Instagram</a>
@@ -873,18 +849,31 @@
       </div>
       <div class="modal-footer">
         <span id="modalGameMeta">Official Gameplay Trailer</span>
-        <a id="modalYtSearchLink" href="https://youtube.com" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
+        <a id="modalYtSearchLink" href="#" target="_blank" class="btn-red" style="padding: 5px 14px; font-size: 0.8rem;">Watch Full Gameplay on YouTube</a>
       </div>
     </div>
   </div>
 
   <script>
+    const PROTO = "https://";
+    const YT_HOST = PROTO + "youtube.com";
+    const STEAM_CDN = PROTO + "steamstatic.com";
     const CHANNEL_ID = "UCcxv2mRK56X5qWJwat_F6ww";
     const CHANNEL_HANDLE = "@tanvir1113";
     const UPLOADS_PLAYLIST = "UU" + CHANNEL_ID.substring(2);
+
     let currentPlatformFilter = "all";
     let currentPlayerMode = null;
     let miniPlayerDismissed = false;
+
+    function steamHeaderUrl(appId) {
+      return STEAM_CDN + appId + "/header.jpg";
+    }
+
+    function setStaticLinks() {
+      document.getElementById('subChannelBtn').href = YT_HOST + "/channel/" + CHANNEL_ID + "?sub_confirmation=1";
+      document.getElementById('footerYtLink').href = YT_HOST + "/" + CHANNEL_HANDLE;
+    }
 
     function setLiveStatus(isOnline) {
       const badge = document.getElementById('liveStatusBadge');
@@ -917,27 +906,27 @@
       const originParam = getOriginParam();
 
       if (mode === 'live') {
-        iframe.src = `https://youtube.com{CHANNEL_ID}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
+        iframe.src = YT_HOST + "/embed/live_stream?channel=" + CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
       } else {
-        iframe.src = `https://youtube.com{UPLOADS_PLAYLIST}&autoplay=1&mute=1&playsinline=1&rel=0${originParam}`;
+        iframe.src = YT_HOST + "/embed/videoseries?list=" + UPLOADS_PLAYLIST + "&autoplay=1&mute=1&playsinline=1&rel=0" + originParam;
       }
     }
 
     function initYouTubeEmbeds() {
+      setStaticLinks();
       if (window.location.protocol === "file:") {
         document.getElementById('localFileNotice').style.display = 'block';
       }
 
-      // Default to offline badge and channel uploads until an active live stream is confirmed
       setLiveStatus(false);
       loadPlayer('uploads');
     }
 
     async function fetchTextWithFallback(targetUrl) {
       const proxies = [
-        "https://allorigins.win" + encodeURIComponent(targetUrl),
-        "https://corsproxy.io?" + encodeURIComponent(targetUrl),
-        "https://codetabs.com" + encodeURIComponent(targetUrl)
+        PROTO + "api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
+        PROTO + "corsproxy.io/?" + encodeURIComponent(targetUrl),
+        PROTO + "codetabs.com" + encodeURIComponent(targetUrl)
       ];
 
       for (const proxyUrl of proxies) {
@@ -960,13 +949,11 @@
     function detectActiveLiveBroadcast(html) {
       if (!html) return false;
 
-      // Return false if stream is offline or only scheduled as upcoming
       const isOfflineOrUpcoming =
         /"status"\s*:\s*"LIVE_STREAM_OFFLINE"/i.test(html) ||
         /"isUpcoming"\s*:\s*true/i.test(html);
       if (isOfflineOrUpcoming) return false;
 
-      // Check YouTube live indicators present on active live pages
       const hasLiveNowBadge = /"BADGE_STYLE_TYPE_LIVE_NOW"/i.test(html);
       const hasLiveThumbnail = /hqdefault_live\.jpg|maxresdefault_live\.jpg/i.test(html);
       const hasLiveFlag =
@@ -980,10 +967,11 @@
     }
 
     async function checkLiveStatus() {
+      const cb = Date.now();
       const urlsToCheck = [
-        `https://youtube.com{CHANNEL_HANDLE}/live?cb=${Date.now()}`,
-        `https://youtube.com{CHANNEL_ID}/live?cb=${Date.now()}`,
-        `https://youtube.com{CHANNEL_HANDLE}/streams?cb=${Date.now()}`
+        YT_HOST + "/" + CHANNEL_HANDLE + "/live?cb=" + cb,
+        YT_HOST + "/channel/" + CHANNEL_ID + "/live?cb=" + cb,
+        YT_HOST + "/" + CHANNEL_HANDLE + "/streams?cb=" + cb
       ];
 
       let isCurrentlyLive = false;
@@ -1049,7 +1037,8 @@
         line2 = words.slice(mid).join(" ");
       }
 
-      const svg = `<svg xmlns="http://w3.org" width="400" height="240" viewBox="0 0 400 240">
+      const svgNs = "http://w3.org";
+      const svg = `<svg xmlns="${svgNs}" width="400" height="240" viewBox="0 0 400 240">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${theme.bg1}"/>
@@ -1075,7 +1064,7 @@
       { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "", image: "" },
       { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "", image: "" },
       { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "", image: "" },
-      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "", image: "" },
+      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "", image: steamHeaderUrl(2694490) },
       { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "", image: "" },
       { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "", image: "" }
     ];
@@ -1086,7 +1075,9 @@
       let finalTrendingList = [...curatedTrendingGames];
 
       try {
-        const res = await fetch("https://allorigins.win" + encodeURIComponent("https://steamspy.com"));
+        const steamApi = PROTO + "steamspy.com";
+        const proxyUrl = PROTO + "api.allorigins.win/get?url=" + encodeURIComponent(steamApi);
+        const res = await fetch(proxyUrl);
         if (res.ok) {
           const wrapper = await res.json();
           const data = JSON.parse(wrapper.contents);
@@ -1099,7 +1090,7 @@
               genre: `Live Steam Top • ${Number(g.ccu).toLocaleString()} playing`,
               rank: `LIVE #${idx + 1}`,
               trailerId: "",
-              image: `https://steamstatic.com{g.appid}/header.jpg`
+              image: steamHeaderUrl(g.appid)
             }));
 
           if (liveTopSteam.length > 0) {
@@ -1149,14 +1140,14 @@
         name: "GTA: San Andreas",
         year: "2004",
         category: "action",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(12120),
         summary: "Carl 'CJ' Johnson returns to Los Santos in the early 1990s after his mother's murder to save his family and take control of the streets across San Andreas."
       },
       {
         name: "Max Payne",
         year: "2001",
         category: "action",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(12140),
         summary: "A neo-noir third-person shooter following former NYPD detective Max Payne as he hunts down those responsible for his family's murder using iconic 'Bullet Time' slow-motion combat."
       },
       {
@@ -1191,7 +1182,7 @@
         name: "GTA: Vice City",
         year: "2002",
         category: "action",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(12110),
         summary: "Set in a neon-soaked 1980s Miami-inspired city, ex-mobster Tommy Vercetti builds a criminal empire after a drug deal goes wrong."
       },
       {
@@ -1205,14 +1196,14 @@
         name: "Metal Slug",
         year: "1996",
         category: "arcade",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(366250),
         summary: "SNK's fast-paced hand-drawn run-and-gun arcade shooter featuring intense tank combat, heavy weapons, and explosive humor."
       },
       {
         name: "PUBG Mobile",
         year: "2018",
         category: "action",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(578080),
         summary: "A tactical battle royale shooter where 100 players parachute onto an island, scavenge gear, and fight to be the last squad standing."
       },
       {
@@ -1226,14 +1217,14 @@
         name: "Once Human",
         year: "2024",
         category: "survival",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(2139460),
         summary: "A supernatural post-apocalyptic open-world survival game where players battle Stardust-mutated monsters and build fortified territories."
       },
       {
         name: "eFootball",
         year: "2021",
         category: "sports",
-        image: "https://steamstatic.com",
+        image: steamHeaderUrl(1665460),
         summary: "Konami's free-to-play football simulation where players build their Dream Team and compete in real-time online matches."
       }
     ];
@@ -1284,12 +1275,12 @@
       const originParam = getOriginParam();
       titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
       metaEl.textContent = gameMeta;
-      ytLink.href = `https://youtube.com{query}`;
+      ytLink.href = YT_HOST + "/results?search_query=" + query;
 
       if (trailerId) {
-        frame.src = `https://youtube.com{trailerId}?autoplay=1&rel=0${originParam}`;
+        frame.src = YT_HOST + "/embed/" + trailerId + "?autoplay=1&rel=0" + originParam;
       } else {
-        frame.src = `https://youtube.com{query}&autoplay=1${originParam}`;
+        frame.src = YT_HOST + "/embed?listType=search&list=" + query + "&autoplay=1" + originParam;
       }
 
       modal.classList.add('active');
