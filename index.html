@@ -1107,15 +1107,87 @@
 
     // Verified official trailer IDs + official YouTube/Steam cover art for all 8 trending games
     const curatedTrendingGames = [
-      { name: "Grand Theft Auto VI", platform: "pc", genre: "Open World Action • 2026", rank: "#1", trailerId: "rz1B4B2yBZY", image: ytThumbUrl("rz1B4B2yBZY") },
-      { name: "Resident Evil Requiem", platform: "pc", genre: "Survival Horror • 2026", rank: "#2", trailerId: "POz1-EmLsTY", image: ytThumbUrl("POz1-EmLsTY") },
-      { name: "Zenless Zone Zero", platform: "mobile", genre: "Urban Action RPG", rank: "#3", trailerId: "KGOynaQoofc", image: ytThumbUrl("KGOynaQoofc") },
-      { name: "Forza Horizon 6", platform: "pc", genre: "Open World Racing • 2026", rank: "#4", trailerId: "oYhaW-Vr4wg", image: ytThumbUrl("oYhaW-Vr4wg") },
-      { name: "Wuthering Waves", platform: "mobile", genre: "Open World Action RPG", rank: "#5", trailerId: "R8htow_6tRc", image: ytThumbUrl("R8htow_6tRc") },
-      { name: "Path of Exile 2", platform: "pc", genre: "Dark Fantasy Action RPG", rank: "#6", trailerId: "NpK-q2hoazc", image: steamHeaderUrl(2694490) },
-      { name: "Monster Hunter Outlanders", platform: "mobile", genre: "Co-op Hunting • 2026", rank: "#7", trailerId: "8Hssf2kivlU", image: ytThumbUrl("8Hssf2kivlU") },
-      { name: "Marvel's Wolverine", platform: "pc", genre: "Superhero Action • 2026", rank: "#8", trailerId: "s3pDMUWlA6I", image: ytThumbUrl("s3pDMUWlA6I") }
-    ];
+    {
+        "name": "Steam Frame",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #1",
+        "rank": "#1",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165890/6bd6853f3271dd0c2ed557d7cc9c04506711462f/capsule_616x353.jpg?t=1793923703"
+    },
+    {
+        "name": "Steam Frame",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #2",
+        "rank": "#2",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165890/6bd6853f3271dd0c2ed557d7cc9c04506711462f/capsule_616x353.jpg?t=1793923703"
+    },
+    {
+        "name": "Steam Deck",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #3",
+        "rank": "#3",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675200/ce93cfd12a888ecfbb5428b11bcc15e4352a21d0/capsule_616x353.jpg?t=1781214136"
+    },
+    {
+        "name": "Steam Deck",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #4",
+        "rank": "#4",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675200/ce93cfd12a888ecfbb5428b11bcc15e4352a21d0/capsule_616x353.jpg?t=1781214136"
+    },
+    {
+        "name": "Dirt Town",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #5",
+        "rank": "#5",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6b3fb8889b7b02b2291d818b4983a43496c45fa7/capsule_616x353.jpg?t=1797984112"
+    },
+    {
+        "name": "Steam Machine",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #6",
+        "rank": "#6",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165910/63912f6b25ab1403d7eed3eb49484c71a8520501/capsule_616x353.jpg?t=1794365408"
+    },
+    {
+        "name": "Steam Machine",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #7",
+        "rank": "#7",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165910/63912f6b25ab1403d7eed3eb49484c71a8520501/capsule_616x353.jpg?t=1794365408"
+    },
+    {
+        "name": "Baldur's Gate 3",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #8",
+        "rank": "#8",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
+    },
+    {
+        "name": "Bodycam",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #9",
+        "rank": "#9",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ac4a1da41b76d1949da9d68d0f372c47ba854959/capsule_616x353.jpg?t=1797531809"
+    },
+    {
+        "name": "Slay the Spire 2",
+        "platform": "pc",
+        "genre": "Steam Top Seller • Rank #10",
+        "rank": "#10",
+        "trailerId": "",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/6a19172e7bc3045dd4625018ca82dce8a18ed0ab/capsule_616x353.jpg?t=1797608977"
+    }
+];
 
     async function loadLiveTrendingGames() {
       const grid = document.getElementById('trendingGrid');
