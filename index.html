@@ -127,6 +127,21 @@
       box-shadow: 0 0 20px rgba(255, 42, 68, 0.55);
     }
 
+    .live-badge.unknown {
+      background: rgba(56, 189, 248, 0.12);
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .live-badge.unknown .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
     .live-badge.offline .dot {
       width: 11px;
       height: 11px;
@@ -761,9 +776,9 @@
   <!-- Status Banner -->
   <div class="status-banner" id="statusBanner">
     <div>
-      <div class="live-badge offline" id="liveStatusBadge">
+      <div class="live-badge unknown" id="liveStatusBadge">
         <span class="dot"></span>
-        <span id="liveStatusText">LIVE: Tanvir offline</span>
+        <span id="liveStatusText">YouTube: Latest uploads</span>
       </div>
     </div>
   </div>
@@ -814,7 +829,7 @@
   <main id="trending" class="container">
     <section class="panel">
       <div class="panel-header">
-        <h2>🔥 TRENDING GAMES (LIVE)</h2>
+        <h2>🔥 TRENDING GAMES</h2>
         <span class="live-feed-pill" id="syncStatus">Syncing Live Charts...</span>
       </div>
       <div class="filters">
@@ -907,6 +922,10 @@
         badge.className = 'live-badge online';
         text.textContent = 'LIVE: Tanvir online';
         banner.classList.add('online-mode');
+      } else if (isOnline === null) {
+        badge.className = 'live-badge unknown';
+        text.textContent = 'YouTube: Latest uploads';
+        banner.classList.remove('online-mode');
       } else {
         badge.className = 'live-badge offline';
         text.textContent = 'LIVE: Tanvir offline';
@@ -941,75 +960,10 @@
         document.getElementById('localFileNotice').style.display = 'block';
       }
 
-      setLiveStatus(false);
+      setLiveStatus(null);
       loadPlayer('uploads');
     }
 
-    async function fetchTextWithFallback(targetUrl) {
-      const proxies = [
-        P + ["api", "allorigins", "win"].join(".") + "/raw?url=" + encodeURIComponent(targetUrl),
-        P + ["corsproxy", "io"].join(".") + "/?" + encodeURIComponent(targetUrl),
-        P + ["api", "codetabs", "com"].join(".") + "/v1/proxy?quest=" + encodeURIComponent(targetUrl)
-      ];
-
-      for (const proxyUrl of proxies) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 8000);
-          const res = await fetch(proxyUrl, { signal: controller.signal, cache: "no-store" });
-          clearTimeout(timer);
-          if (res.ok) {
-            const text = await res.text();
-            if (text && text.length > 500 && text.includes(CHANNEL_ID)) {
-              return text;
-            }
-          }
-        } catch (e) {}
-      }
-      return "";
-    }
-
-    function detectActiveLiveBroadcast(html) {
-      if (!html) return false;
-
-      const isOfflineOrUpcoming =
-        /"status"\s*:\s*"LIVE_STREAM_OFFLINE"/i.test(html) ||
-        /"isUpcoming"\s*:\s*true/i.test(html);
-      if (isOfflineOrUpcoming) return false;
-
-      const hasLiveNowBadge = /"BADGE_STYLE_TYPE_LIVE_NOW"/i.test(html);
-      const hasLiveThumbnail = /hqdefault_live\.jpg|maxresdefault_live\.jpg/i.test(html);
-      const hasLiveFlag =
-        (/"isLive"\s*:\s*true/i.test(html) || /"isLiveNow"\s*:\s*true/i.test(html)) &&
-        !/"endTimestamp"/i.test(html);
-      const hasLiveBroadcast =
-        /"isLiveBroadcast"\s*:\s*true/i.test(html) &&
-        !/"endDate"/i.test(html);
-
-      return Boolean(hasLiveNowBadge || hasLiveThumbnail || hasLiveFlag || hasLiveBroadcast);
-    }
-
-    async function checkLiveStatus() {
-      const cb = Date.now();
-      const urlsToCheck = [
-        YT + "/" + CHANNEL_HANDLE + "/live?cb=" + cb,
-        YT + "/channel/" + CHANNEL_ID + "/live?cb=" + cb,
-        YT + "/" + CHANNEL_HANDLE + "/streams?cb=" + cb
-      ];
-
-      let isCurrentlyLive = false;
-
-      for (const url of urlsToCheck) {
-        const html = await fetchTextWithFallback(url);
-        if (detectActiveLiveBroadcast(html)) {
-          isCurrentlyLive = true;
-          break;
-        }
-      }
-
-      setLiveStatus(isCurrentlyLive);
-      loadPlayer(isCurrentlyLive ? 'live' : 'uploads');
-    }
 
     // Floating Mini-Player on Scroll
     function handleMiniPlayerScroll() {
@@ -1138,7 +1092,7 @@
         "genre": "Steam Top Seller • Rank #1",
         "rank": "#1",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
+        "image": ""
     },
     {
         "name": "It Takes Two",
@@ -1146,7 +1100,7 @@
         "genre": "Steam Top Seller • Rank #2",
         "rank": "#2",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
+        "image": ""
     },
     {
         "name": "Grand Theft Auto V Enhanced",
@@ -1154,7 +1108,7 @@
         "genre": "Steam Top Seller • Rank #3",
         "rank": "#3",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+        "image": ""
     },
     {
         "name": "Grand Theft Auto V Enhanced",
@@ -1162,7 +1116,7 @@
         "genre": "Steam Top Seller • Rank #4",
         "rank": "#4",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+        "image": ""
     },
     {
         "name": "ELDEN RING",
@@ -1170,7 +1124,7 @@
         "genre": "Steam Top Seller • Rank #5",
         "rank": "#5",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
+        "image": ""
     },
     {
         "name": "Split Fiction",
@@ -1178,7 +1132,7 @@
         "genre": "Steam Top Seller • Rank #6",
         "rank": "#6",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+        "image": ""
     },
     {
         "name": "Stardew Valley",
@@ -1186,7 +1140,7 @@
         "genre": "Steam Top Seller • Rank #7",
         "rank": "#7",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
+        "image": ""
     },
     {
         "name": "Black Myth: Wukong",
@@ -1194,7 +1148,7 @@
         "genre": "Steam Top Seller • Rank #8",
         "rank": "#8",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/f40ef565c380c617020e559b4b4b089edd93ec09/capsule_616x353.jpg?t=1760601605"
+        "image": ""
     },
     {
         "name": "Phantom Blade Zero",
@@ -1202,7 +1156,7 @@
         "genre": "Steam Top Seller • Rank #9",
         "rank": "#9",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/98af27aecb2eedd674e4e18b5fb3e58754729589/capsule_616x353.jpg?t=1793261976"
+        "image": ""
     },
     {
         "name": "Cyberpunk 2077",
@@ -1210,49 +1164,15 @@
         "genre": "Steam Top Seller • Rank #10",
         "rank": "#10",
         "trailerId": "",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/a757b56d2078be8b09a04e2ad531f1fefafaa129/capsule_616x353.jpg?t=1794474878"
+        "image": ""
     }
 ];
 
     async function loadLiveTrendingGames() {
       const grid = document.getElementById('trendingGrid');
       const statusPill = document.getElementById('syncStatus');
-      let finalTrendingList = [...curatedTrendingGames];
-
-      try {
-        const steamApi = P + ["steamspy", "com"].join(".") + "/api.php?request=top100in2weeks";
-        const proxyUrl = P + ["api", "allorigins", "win"].join(".") + "/get?url=" + encodeURIComponent(steamApi);
-        const res = await fetch(proxyUrl);
-        if (res.ok) {
-          const wrapper = await res.json();
-          const data = JSON.parse(wrapper.contents);
-          const liveTopSteam = Object.values(data)
-            .sort((a, b) => b.ccu - a.ccu)
-            .slice(0, 6)
-            .map((g, idx) => ({
-              name: g.name,
-              platform: "pc",
-              genre: `Live Steam Top • ${Number(g.ccu).toLocaleString()} playing`,
-              rank: `LIVE #${idx + 1}`,
-              trailerId: "",
-              image: steamHeaderUrl(g.appid)
-            }));
-
-          if (liveTopSteam.length > 0) {
-            finalTrendingList = [
-              ...liveTopSteam,
-              ...curatedTrendingGames.filter(g => g.platform === "mobile")
-            ];
-            statusPill.textContent = "● Auto-Updated Live";
-          } else {
-            statusPill.textContent = "● 2026 Trending Chart";
-          }
-        } else {
-          statusPill.textContent = "● 2026 Trending Chart";
-        }
-      } catch (err) {
-        statusPill.textContent = "● 2026 Trending Chart";
-      }
+      const finalTrendingList = [...curatedTrendingGames];
+      statusPill.textContent = "● 2026 Trending Chart";
 
       grid.innerHTML = '';
       finalTrendingList.forEach(game => {
@@ -1283,7 +1203,7 @@
     const myPlayedGames = [
     {
         "name": "Cyberpunk 2077",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/capsule_616x353.jpg",
+        "image": "",
         "platform": "PC / Steam",
         "genre": "Open World, RPG, Sci-Fi",
         "year": "2020",
@@ -1293,7 +1213,7 @@
     },
     {
         "name": "Grand Theft Auto V",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/capsule_616x353.jpg",
+        "image": "",
         "platform": "PC / Rockstar",
         "genre": "Action, Adventure, Open World",
         "year": "2013",
@@ -1303,7 +1223,7 @@
     },
     {
         "name": "The Witcher 3: Wild Hunt",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/capsule_616x353.jpg",
+        "image": "",
         "platform": "PC / GOG",
         "genre": "RPG, Fantasy, Story Rich",
         "year": "2015",
@@ -1313,7 +1233,7 @@
     },
     {
         "name": "Red Dead Redemption 2",
-        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg",
+        "image": "",
         "platform": "PC / Steam",
         "genre": "Open World, Realistic, Western",
         "year": "2018",
@@ -1323,7 +1243,7 @@
     },
     {
         "name": "Cadillacs and Dinosaurs",
-        "image": "https://assets1.ign.com/2019/01/17/cadillacs-and-dinosaurs-button-1547764104033.jpg",
+        "image": "",
         "platform": "Arcade / MAME",
         "genre": "Beat 'em up, Action, Retro",
         "year": "1993",
@@ -1333,7 +1253,7 @@
     },
     {
         "name": "Genshin Impact",
-        "image": "https://images.epicgames.com/xp/page/featured-carousel-desktop/genshin-impact-4-8-epic-store-carousel-desktop-image-1920x1080-2d8fb61aa9a1.jpg",
+        "image": "",
         "platform": "PC / Epic Games",
         "genre": "Action RPG, Anime, Open World",
         "year": "2020",
@@ -1461,8 +1381,6 @@
     }
 
     initYouTubeEmbeds();
-    checkLiveStatus();
-    setInterval(checkLiveStatus, 30000);
     loadLiveTrendingGames();
     renderPlayedGames();
   </script>
