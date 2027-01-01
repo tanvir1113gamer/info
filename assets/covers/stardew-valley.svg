@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Stardew Valley — original game cover art</title><desc id="desc">Original abstract cover artwork inspired by the game's genre.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28765e"/><stop offset="1" stop-color="#111722"/></linearGradient><radialGradient id="glow"><stop stop-color="#f2ce70" stop-opacity=".48"/><stop offset="1" stop-color="#f2ce70" stop-opacity="0"/></radialGradient><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2ce70"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/><circle cx="930" cy="365" r="420" fill="url(#glow)"/>
+<path d="M0 575 1280 250v470H0z" fill="#070b12" opacity=".52"/><path d="M0 600 1280 275" stroke="#f2ce70" stroke-opacity=".65" stroke-width="3"/>
+<g><circle cx="1040" cy="270" r="86" fill="url(#shine)" opacity=".85"/><path d="M620 560 800 340l115 135 145-220 200 305z" fill="#111b2a" opacity=".85"/><path d="M620 560 800 340l115 135 145-220 200 305" fill="none" stroke="url(#shine)" stroke-width="4"/><path d="M650 570h620" stroke="#fff" stroke-opacity=".25" stroke-width="3"/></g>
+<path d="M72 92h9v535h-9z" fill="#f2ce70"/><text x="112" y="116" fill="#f2ce70" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">FARMING RPG</text>
+<text x="112" y="420" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="1">Stardew Valley</text>
+<text x="112" y="478" fill="#c7d0de" font-family="Arial,sans-serif" font-size="22" letter-spacing="6">TANVIR GAMING • GAME COLLECTION</text>
+<path d="M112 530h180" stroke="#f2ce70" stroke-width="5"/><text x="112" y="650" fill="#9aa8bb" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">ORIGINAL FAN-MADE COVER ART</text>
+</svg>

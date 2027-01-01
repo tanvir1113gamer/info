@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Genshin Impact — original game cover art</title><desc id="desc">Original abstract cover artwork inspired by the game's genre.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5264a4"/><stop offset="1" stop-color="#111722"/></linearGradient><radialGradient id="glow"><stop stop-color="#78d8ea" stop-opacity=".48"/><stop offset="1" stop-color="#78d8ea" stop-opacity="0"/></radialGradient><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78d8ea"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/><circle cx="930" cy="365" r="420" fill="url(#glow)"/>
+<path d="M0 575 1280 250v470H0z" fill="#070b12" opacity=".52"/><path d="M0 600 1280 275" stroke="#78d8ea" stroke-opacity=".65" stroke-width="3"/>
+<g><path d="M760 550 910 170l150 380-150-80z" fill="url(#shine)"/><circle cx="910" cy="360" r="185" fill="none" stroke="url(#shine)" stroke-width="3" opacity=".55"/><path d="M910 125v470M675 360h470" stroke="#fff" stroke-opacity=".12"/></g>
+<path d="M72 92h9v535h-9z" fill="#78d8ea"/><text x="112" y="116" fill="#78d8ea" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">OPEN-WORLD RPG</text>
+<text x="112" y="420" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="1">Genshin Impact</text>
+<text x="112" y="478" fill="#c7d0de" font-family="Arial,sans-serif" font-size="22" letter-spacing="6">TANVIR GAMING • GAME COLLECTION</text>
+<path d="M112 530h180" stroke="#78d8ea" stroke-width="5"/><text x="112" y="650" fill="#9aa8bb" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">ORIGINAL FAN-MADE COVER ART</text>
+</svg>
