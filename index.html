@@ -1111,7 +1111,7 @@
         "image": ""
     },
     {
-        "name": "Grand Theft Auto V Enhanced",
+        "name": "Counter-Strike 2",
         "platform": "pc",
         "genre": "Steam Top Seller • Rank #4",
         "rank": "#4",
@@ -1209,7 +1209,7 @@
         "year": "2020",
         "category": "pc",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "নাইট সিটির গ্রাফিক্স এবং স্টোরিলাইন এক কথায় অসাধারণ!"
+        "review": "Night City's graphics and story deliver an exceptional open-world experience."
     },
     {
         "name": "Grand Theft Auto V",
@@ -1219,7 +1219,7 @@
         "year": "2013",
         "category": "pc",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "অনলাইন মাল্টিপ্লেয়ার এবং লস স্যান্টোসের মিশনগুলো দারুণ উপভোগ্য।"
+        "review": "The online multiplayer and Los Santos missions are exciting and highly replayable."
     },
     {
         "name": "The Witcher 3: Wild Hunt",
@@ -1229,7 +1229,7 @@
         "year": "2015",
         "category": "pc",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "গেমিং ইতিহাসের অন্যতম সেরা স্টোরি-ড্রাইভেন গেম।"
+        "review": "A story-driven RPG with memorable characters and one of gaming's finest worlds."
     },
     {
         "name": "Red Dead Redemption 2",
@@ -1239,7 +1239,7 @@
         "year": "2018",
         "category": "pc",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "গেমের ডিটেইলিং এবং আর্থার মরগানের ক্যারেক্টার ইমোশনাল জার্নি অসাধারণ ছিল।"
+        "review": "The detailed world and Arthur Morgan's emotional journey create an unforgettable adventure."
     },
     {
         "name": "Cadillacs and Dinosaurs",
@@ -1249,7 +1249,7 @@
         "year": "1993",
         "category": "arcade",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "শৈশবের নস্টালজিক কয়েন-অপারেটেড আর্কেড গেম! মোস্তফা ক্যারেক্টারটি দিয়ে খেলার অনুভূতি এখনও অতুলনীয়।"
+        "review": "A nostalgic coin-operated arcade beat 'em up that remains fun and timeless."
     },
     {
         "name": "Genshin Impact",
@@ -1259,7 +1259,7 @@
         "year": "2020",
         "category": "mobile",
         "rating": "⭐⭐⭐⭐⭐",
-        "review": "তৈভাতের বিশাল সুন্দর পৃথিবী এক্সপ্লোর করা এবং অসাধারণ ক্যারেক্টার ডিজাইন আর ব্যাকগ্রাউন্ড মিউজিক মন ছুঁয়ে যায়।"
+        "review": "Teyvat offers beautiful exploration, memorable characters, and a captivating soundtrack."
     }
 ];
 
@@ -1327,12 +1327,14 @@
       titleEl.textContent = `🎬 ${gameName} — Gameplay Trailer`;
       metaEl.textContent = gameMeta;
       ytLink.href = trailerId ? (YT + "/watch?v=" + trailerId) : searchUrl;
+      ytLink.textContent = "Watch on YouTube ↗";
 
       if (trailerId) {
         frame.src = YT + "/embed/" + trailerId + "?autoplay=1&rel=0" + originParam;
         modal.classList.add('active');
       } else {
-        window.open(searchUrl, "_blank", "noopener");
+        frame.src = YT + "/embed?listType=search&list=" + query + "&autoplay=1&rel=0" + originParam;
+        modal.classList.add('active');
       }
     }
 
@@ -1342,6 +1344,12 @@
       frame.src = "";
       modal.classList.remove('active');
     }
+
+    window.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeTrailerModal();
+      }
+    });
 
     function handleSearch() {
       const query = document.getElementById('globalSearch').value.trim();
