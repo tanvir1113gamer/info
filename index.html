@@ -908,6 +908,20 @@
       return YT_THUMB + videoId + "/hqdefault.jpg";
     }
 
+    function coverUrl(path) {
+      return path ? path + "?v=eb99084" : "";
+    }
+
+    function handleCoverError(image, fallback, localPath) {
+      if (localPath && !image.dataset.rawFallback) {
+        image.dataset.rawFallback = "true";
+        image.src = "https://raw.githubusercontent.com/tanvir1113gamer/info/main/" + localPath;
+        return;
+      }
+      image.onerror = null;
+      image.src = fallback;
+    }
+
     function setStaticLinks() {
       document.getElementById('subChannelBtn').href = YT + "/channel/" + CHANNEL_ID + "?sub_confirmation=1";
       document.getElementById('footerYtLink').href = YT + "/" + CHANNEL_HANDLE;
@@ -1177,7 +1191,7 @@
       grid.innerHTML = '';
       finalTrendingList.forEach(game => {
         const fallback = createGameCover(game.name, game.platform, "TRENDING");
-        const imgSrc = game.image || fallback;
+        const imgSrc = game.image ? coverUrl(game.image) : fallback;
 
         const card = document.createElement('div');
         card.className = 'game-card';
@@ -1188,7 +1202,7 @@
         card.innerHTML = `
           <span class="trend-rank">${game.rank}</span>
           <span class="trailer-badge">▶ TRAILER</span>
-          <img class="game-cover" src="${imgSrc}" alt="${game.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+          <img class="game-cover" src="${imgSrc}" alt="${game.name}" onerror="handleCoverError(this, '${fallback}', '${game.image || ""}')" />
           <div class="game-card-body">
             <strong>${game.name}</strong>
             <small>${game.genre}</small>
@@ -1270,7 +1284,7 @@
 
       myPlayedGames.forEach(game => {
         const fallback = createGameCover(game.name, game.category, game.year);
-        const imgSrc = game.image ? game.image : fallback;
+        const imgSrc = game.image ? coverUrl(game.image) : fallback;
 
         const item = document.createElement('div');
         item.className = 'played-item';
@@ -1291,7 +1305,7 @@
 
         item.innerHTML = `
           <div class="played-top">
-            <img class="played-thumb" src="${imgSrc}" alt="${game.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+            <img class="played-thumb" src="${imgSrc}" alt="${game.name}" onerror="handleCoverError(this, '${fallback}', '${game.image || ""}')" />
             <div class="played-info">
               <div class="played-meta">
                 <strong>${game.name}</strong>
