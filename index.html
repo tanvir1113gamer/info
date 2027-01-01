@@ -1256,98 +1256,39 @@
     }
 
     const myPlayedGames = [
-      {
-        name: "GTA: San Andreas",
-        year: "2004",
-        category: "action",
-        image: steamHeaderUrl(12120),
-        summary: "Carl 'CJ' Johnson returns to Los Santos in the early 1990s after his mother's murder to save his family and take control of the streets across San Andreas."
-      },
-      {
-        name: "Max Payne",
-        year: "2001",
-        category: "action",
-        image: steamHeaderUrl(12140),
-        summary: "A neo-noir third-person shooter following former NYPD detective Max Payne as he hunts down those responsible for his family's murder using iconic 'Bullet Time' slow-motion combat."
-      },
-      {
-        name: "Virtua Cop 2 (VCop2)",
-        year: "1995",
-        category: "arcade",
-        image: "",
-        summary: "Sega's classic arcade light-gun rail shooter where Virtua City detectives Rage, Smarty, and Janet battle criminal syndicates across high-speed chases and bank heists."
-      },
-      {
-        name: "Cadillacs and Dinosaurs",
-        year: "1993",
-        category: "arcade",
-        image: "",
-        summary: "Capcom's legendary arcade beat 'em up (popularly known as Mustapha) set in a post-apocalyptic 26th century where heroes fight poachers alongside living dinosaurs."
-      },
-      {
-        name: "Captain Commando",
-        year: "1991",
-        category: "arcade",
-        image: "",
-        summary: "A futuristic Capcom arcade beat 'em up set in Metro City in 2026, where Captain Commando and his super-powered team battle genetically engineered super-criminals."
-      },
-      {
-        name: "Super Mario Bros",
-        year: "1985",
-        category: "arcade",
-        image: "",
-        summary: "Nintendo's timeless side-scrolling platformer where Mario journeys through the Mushroom Kingdom to defeat Bowser and rescue Princess Toadstool."
-      },
-      {
-        name: "GTA: Vice City",
-        year: "2002",
-        category: "action",
-        image: steamHeaderUrl(12110),
-        summary: "Set in a neon-soaked 1980s Miami-inspired city, ex-mobster Tommy Vercetti builds a criminal empire after a drug deal goes wrong."
-      },
-      {
-        name: "Contra",
-        year: "1987",
-        category: "arcade",
-        image: "",
-        summary: "Konami's classic run-and-gun action shooter where commandos Bill Rizer and Lance Bean fight off the alien Red Falcon Organization."
-      },
-      {
-        name: "Metal Slug",
-        year: "1996",
-        category: "arcade",
-        image: steamHeaderUrl(366250),
-        summary: "SNK's fast-paced hand-drawn run-and-gun arcade shooter featuring intense tank combat, heavy weapons, and explosive humor."
-      },
-      {
-        name: "PUBG Mobile",
-        year: "2018",
-        category: "action",
-        image: steamHeaderUrl(578080),
-        summary: "A tactical battle royale shooter where 100 players parachute onto an island, scavenge gear, and fight to be the last squad standing."
-      },
-      {
-        name: "8 Ball Pool",
-        year: "2010",
-        category: "sports",
-        image: "",
-        summary: "Miniclip's competitive multiplayer billiards game featuring 1-on-1 matches, global tournaments, and precision cue control."
-      },
-      {
-        name: "Once Human",
-        year: "2024",
-        category: "survival",
-        image: steamHeaderUrl(2139460),
-        summary: "A supernatural post-apocalyptic open-world survival game where players battle Stardust-mutated monsters and build fortified territories."
-      },
-      {
-        name: "eFootball",
-        year: "2021",
-        category: "sports",
-        image: steamHeaderUrl(1665460),
-        summary: "Konami's free-to-play football simulation where players build their Dream Team and compete in real-time online matches."
-      }
-    ];
+    {
+        "name": "Cyberpunk 2077",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/capsule_616x353.jpg",
+        "platform": "PC / Steam",
+        "genre": "Open World, RPG, Sci-Fi",
+        "rating": "⭐⭐⭐⭐⭐",
+        "review": "নাইট সিটির গ্রাফিক্স এবং স্টোরিলাইন এক কথায় অসাধারণ!"
+    },
+    {
+        "name": "Grand Theft Auto V",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/capsule_616x353.jpg",
+        "platform": "PC / Rockstar",
+        "genre": "Action, Adventure, Open World",
+        "rating": "⭐⭐⭐⭐⭐",
+        "review": "অনলাইন মাল্টিপ্লেয়ার এবং লস স্যান্টোসের মিশনগুলো দারুণ উপভোগ্য।"
+    },
+    {
+        "name": "The Witcher 3: Wild Hunt",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/capsule_616x353.jpg",
+        "platform": "PC / GOG",
+        "genre": "RPG, Fantasy, Story Rich",
+        "rating": "⭐⭐⭐⭐⭐",
+        "review": "গেমিং ইতিহাসের অন্যতম সেরা স্টোরি-ড্রাইভেন গেম।"
+    },
+    {
+        "name": "Red Dead Redemption 2",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg",
+        "platform": "PC / Steam",
+        "genre": "Open World, Realistic, Western",
+        "rating": "⭐⭐⭐⭐⭐",
+        "review": "গেমের ডিটেইলিং এবং আর্থার মরগানের ক্যারেক্টার ইমোশনাল জার্নি অসাধারণ ছিল।"
+    }
+];
 
     function renderPlayedGames() {
       const playedList = document.getElementById('playedList');
